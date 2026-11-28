@@ -64,6 +64,10 @@ export const enShop = {
   "universe.anime.intro":
     "Pieces inspired by the series you follow: Naruto, One Piece, Jujutsu Kaisen, Attack on Titan. Pick your series or browse everything.",
   "universe.anime.enter": "Enter the Anime universe",
+  "product.unavailable.title": "This product is no longer available",
+  "product.unavailable.body":
+    "The link may be old, or the piece has been removed from the catalogue. Everything still on sale is one tap away.",
+  "product.unavailable.note": "No size of this product is available right now. Check back soon.",
   "anime.shop.title": "Anime",
   "anime.shop.intro":
     "Every anime piece in one place. Pick a shape if you already know what you want.",

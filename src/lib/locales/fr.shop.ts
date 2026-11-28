@@ -66,6 +66,11 @@ export const frShop = {
   "universe.anime.intro":
     "Des pièces inspirées des séries que vous suivez : Naruto, One Piece, Jujutsu Kaisen, L'Attaque des Titans. Choisissez votre série ou parcourez tout.",
   "universe.anime.enter": "Entrer dans l'univers Anime",
+  "product.unavailable.title": "Ce produit n'est plus disponible",
+  "product.unavailable.body":
+    "Le lien est peut-être ancien, ou la pièce a été retirée du catalogue. Tout ce qui est encore en vente est à un clic.",
+  "product.unavailable.note":
+    "Aucune taille de ce produit n'est disponible pour le moment. Revenez bientôt.",
   "anime.shop.title": "Anime",
   "anime.shop.intro":
     "Toutes les pièces anime au même endroit. Choisissez une forme si vous savez déjà ce que vous voulez.",

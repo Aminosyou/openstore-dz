@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { StoreLayout } from "@/components/storefront/store-layout";
 import { ProductDetail } from "@/components/storefront/product-detail";
+import { ProductPending, ProductUnavailable } from "@/components/storefront/product-states";
 import { SizeGuide } from "@/components/storefront/size-guide";
 import { ReviewForm, ReviewList } from "@/components/storefront/reviews";
 import { ErrorState } from "@/components/ui/feedback";
@@ -11,6 +12,11 @@ import { localized } from "@/lib/i18n";
 import { useT } from "@/lib/i18n-context";
 
 export const Route = createFileRoute("/product/$slug")({
+  // A link can outlive its product; say so instead of the generic 404.
+  notFoundComponent: ProductUnavailable,
+  // And a click on a slow connection shows the shape of the page, not nothing.
+  pendingComponent: ProductPending,
+  pendingMs: 200,
   loader: async ({ context, params }) => {
     const product = await context.queryClient
       .ensureQueryData(productQuery(params.slug))

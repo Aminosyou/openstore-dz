@@ -116,6 +116,15 @@ export function ProductDetail({ product }: { product: CatalogueProduct }) {
             />
           )}
 
+          {stockable.length === 0 && (
+            <p
+              role="status"
+              className="border border-outline bg-surface-mid px-4 py-3 text-sm text-on-surface-muted"
+            >
+              {t("product.unavailable.note")}
+            </p>
+          )}
+
           {orderOpen && selected && (
             <OrderForm selected={selected} quantity={quantity} purchasable={selected.stock > 0} />
           )}
