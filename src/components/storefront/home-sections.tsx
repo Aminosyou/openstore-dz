@@ -149,3 +149,77 @@ export function ClosingCta({ storeName }: { storeName: string }) {
     </section>
   );
 }
+
+/**
+ * Next wardrobe.
+ *
+ * The direction the shop is heading in: oversized hoodies, zip hoodies,
+ * sweatshirts, baggy joggers, wide-leg sweatpants and tracksuit sets. None of
+ * these pieces exists in the catalogue yet, so nothing here carries a price, a
+ * size or a stock count. The colours are the ones planned with the owner; a
+ * category whose colours are not fixed yet says so instead of inventing them.
+ */
+
+const COLOURS = [
+  { key: "black", labelKey: "home.upcoming.colour.black", hex: "#0a0a0a" },
+  { key: "white", labelKey: "home.upcoming.colour.white", hex: "#ffffff" },
+  { key: "mouseGrey", labelKey: "home.upcoming.colour.mouseGrey", hex: "#b6b2aa" },
+  { key: "beige", labelKey: "home.upcoming.colour.beige", hex: "#d8c9b0" },
+] as const;
+
+const NEXT_CATEGORIES = [
+  { key: "hoodies", labelKey: "home.upcoming.cat.hoodies", colours: COLOURS },
+  { key: "zipHoodies", labelKey: "home.upcoming.cat.zipHoodies", colours: [] },
+  { key: "sweatshirts", labelKey: "home.upcoming.cat.sweatshirts", colours: [] },
+  { key: "joggers", labelKey: "home.upcoming.cat.joggers", colours: [COLOURS[0], COLOURS[1]] },
+  { key: "wideLeg", labelKey: "home.upcoming.cat.wideLeg", colours: [] },
+  { key: "sets", labelKey: "home.upcoming.cat.sets", colours: [] },
+] as const;
+
+export function WardrobePreview() {
+  const { t } = useI18n();
+
+  return (
+    <section className="dz-next" aria-labelledby="dz-next-title">
+      <div className="container-page">
+        <div className="dz-worlds-head">
+          <p className="dz-eyebrow">{t("home.upcoming.eyebrow")}</p>
+          <h2 id="dz-next-title" className="dz-h2">
+            {t("home.upcoming.title")}
+          </h2>
+          <p className="dz-lede">{t("home.upcoming.body")}</p>
+        </div>
+
+        <div className="dz-next-grid">
+          {NEXT_CATEGORIES.map((category, index) => (
+            <article key={category.key} className="dz-next-card">
+              <div className="dz-next-top">
+                <span className="dz-next-index">{String(index + 1).padStart(2, "0")}</span>
+                <span className="dz-next-soon">{t("home.upcoming.soon")}</span>
+              </div>
+              <h3 className="dz-next-name">{t(category.labelKey)}</h3>
+              <div className="dz-next-colours">
+                {category.colours.length === 0 ? (
+                  <span className="dz-next-empty">{t("home.upcoming.coloursTba")}</span>
+                ) : (
+                  category.colours.map((colour) => (
+                    <span key={colour.key} className="dz-next-colour-item">
+                      <span
+                        className="dz-next-swatch"
+                        style={{ background: colour.hex }}
+                        aria-hidden="true"
+                      />
+                      <span className="dz-next-colour">{t(colour.labelKey)}</span>
+                    </span>
+                  ))
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="dz-next-note">{t("home.upcoming.note")}</p>
+      </div>
+    </section>
+  );
+}

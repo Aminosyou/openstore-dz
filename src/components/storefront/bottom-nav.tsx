@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Flag, Shirt, ShoppingBag, Sparkles, Trophy } from "lucide-react";
+import { Dumbbell, Flag, Shirt, ShoppingBag, Sparkles, Trophy } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { useI18n } from "@/lib/i18n-context";
 import { cn } from "@/lib/utils";
@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 /**
  * Bottom tab bar.
  *
- * Under 1024px the storefront behaves like an app and the four universes move
- * into the thumb zone: Anime, Streetwear, Algeria Design and Football Design are
- * the shop's primary structure, so they are one tap away rather than buried
+ * Under 1024px the storefront behaves like an app and the five universes move
+ * into the thumb zone: Anime, Streetwear, Football, Algeria Design and Fitness
+ * are the shop's primary structure, so they are one tap away rather than buried
  * behind a hamburger. The wordmark in the header is the way home. The cart stays
  * visible because that is where mobile orders complete.
  *
@@ -25,6 +25,7 @@ export function BottomNav() {
     { key: "streetwear", to: "/streetwear", label: t("nav.streetwear"), icon: Shirt },
     { key: "algeria", to: "/algeria-design", label: t("nav.algeriaDesign"), icon: Flag },
     { key: "football", to: "/football", label: t("nav.football"), icon: Trophy },
+    { key: "fitness", to: "/fitness", label: t("nav.fitness"), icon: Dumbbell },
   ] as const;
 
   return (

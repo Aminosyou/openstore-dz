@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n-context";
+import { translate } from "@/lib/i18n";
 import { getSupabase } from "@/lib/supabase/client";
 import { isDemoShop } from "@/components/storefront/demo-banner";
 import { safeNext } from "@/lib/safe-next";
@@ -14,7 +15,12 @@ export const Route = createFileRoute("/login")({
     const next = safeNext(search.next);
     return next ? { next } : {};
   },
-  head: () => ({ meta: [{ title: "دخول الإدارة" }, { name: "robots", content: "noindex" }] }),
+  head: ({ match }) => ({
+    meta: [
+      { title: translate(match.context.locale, "admin.login.title") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: LoginPage,
 });
 

@@ -2,7 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { StoreLayout } from "@/components/storefront/store-layout";
 import { HomeHero, TrustBar } from "@/components/storefront/home-hero";
 import { CollectionGrid, ProductRail, UniverseGrid } from "@/components/storefront/home-rails";
-import { ClosingCta, PromoBand, ReviewWall, Ticker } from "@/components/storefront/home-sections";
+import {
+  ClosingCta,
+  PromoBand,
+  ReviewWall,
+  Ticker,
+  WardrobePreview,
+} from "@/components/storefront/home-sections";
 import { ErrorState, NoProducts, ProductSkeleton } from "@/components/ui/feedback";
 import { SetupCheck } from "@/components/setup-check";
 import { isEmptyDatabaseError } from "@/lib/supabase/health";
@@ -99,8 +105,8 @@ function Home() {
   return (
     <StoreLayout>
       <HomeHero settings={settings} products={newest} />
-      <Ticker returnsDays={settings?.returns_days ?? 14} />
       <UniverseGrid products={all} />
+      <Ticker returnsDays={settings?.returns_days ?? 14} />
 
       {feed.isError ? (
         <div className="container-page py-14">
@@ -142,6 +148,8 @@ function Home() {
           )}
         </>
       )}
+
+      <WardrobePreview />
 
       <TrustBar returnsDays={settings?.returns_days ?? 14} />
       <ReviewWall />

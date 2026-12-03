@@ -5,12 +5,13 @@ import { ArrowUpRight, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { BrandMark } from "./brand-mark";
 import type { StoreNavLink } from "./site-nav";
 
 /**
  * Full-screen mobile navigation.
  *
- * The four universes are the shop's main structure, so on a phone they get
+ * The five universes are the shop's main structure, so on a phone they get
  * numbered editorial links rather than a cramped dropdown. The menu owns the
  * scroll lock and Escape handling because it is the layer that covers the page.
  */
@@ -78,7 +79,7 @@ export function SiteMobileMenu({
     >
       <div className="store-mobile-menu-top">
         <span className="store-wordmark">
-          <span className="mark" aria-hidden="true" />
+          <BrandMark />
           <span className="truncate">{storeName}</span>
         </span>
         <button

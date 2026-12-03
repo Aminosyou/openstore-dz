@@ -16,7 +16,7 @@ export { productFacets };
 /**
  * Universe membership and assembly.
  *
- * The classification lives in `product-facets.ts`; this file declares the four
+ * The classification lives in `product-facets.ts`; this file declares the five
  * universes, the order they are presented in, and how one universe's catalogue
  * is counted and assembled from the shelves in `universe-sections.ts`.
  */
@@ -82,6 +82,18 @@ export const UNIVERSES: readonly UniverseConfig[] = [
     bodyKey: "home.universe.football.body",
     introKey: "universe.football.intro",
     ctaKey: "universe.football.enter",
+  },
+  {
+    key: "fitness",
+    to: "/fitness",
+    accent: "#5b7cff",
+    index: "05",
+    labelKey: "home.universe.fitness",
+    kickerKey: "universe.fitness.kicker",
+    titleKey: "universe.fitness.title",
+    bodyKey: "home.universe.fitness.body",
+    introKey: "universe.fitness.intro",
+    ctaKey: "universe.fitness.enter",
   },
 ];
 

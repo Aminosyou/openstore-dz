@@ -8,9 +8,15 @@ import { isDemoShop } from "@/components/storefront/demo-banner";
 import { linkError, mayChangePassword } from "@/lib/account";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n-context";
+import { translate } from "@/lib/i18n";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Password" }, { name: "robots", content: "noindex" }] }),
+  head: ({ match }) => ({
+    meta: [
+      { title: translate(match.context.locale, "account.resetTitle") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: ResetPage,
 });
 

@@ -2080,95 +2080,11 @@ html[dir="rtl"] .ticker-track {
    page. Arabic inherits the same structure; only tracking and casing relax.
    ========================================================================== */
 
-.store {
-  /* Light: bone paper and ink. The accent is a printed highlighter, not a
-     second brand colour. */
-  --bg: #ece8de;
-  --bg-dim: #e2ddd0;
-  --surface: #f7f4ec;
-  --surface-mid: #e7e2d5;
-  --surface-high: #dad3c3;
-  --surface-highest: #cdc5b2;
-  --on-surface: #0b0b0c;
-  --on-surface-muted: #5c584f;
-  --outline: #cbc4b4;
-  --outline-hi: #8a8272;
-  --primary: #0b0b0c;
-  --primary-solid: #0b0b0c;
-  --on-primary: #f7f4ec;
-  --primary-glow: rgba(11, 11, 12, 0.16);
-  --primary-glow-sm: rgba(11, 11, 12, 0.07);
-  --brand-orange: #d63a1f;
-  --secondary: #d63a1f;
-  --secondary-dim: #a92a14;
-  --on-secondary: #fff8ef;
-  --tertiary: #765200;
-  --quaternary: #0c5c5f;
-  --positive: #0d6b3a;
-  --error: #b3261e;
-  --nav-bg: rgba(236, 232, 222, 0.86);
-  --section-alt: #e2ddd0;
-  --scroll-track: #e2ddd0;
-  --scroll-thumb: #c4bcaa;
-  --scroll-thumb-hi: #0b0b0c;
-  --table-header-bg: #e2ddd0;
-  --table-header-fg: #0b0b0c;
-
-  --store-ink: #0b0b0c;
-  --store-paper: #f7f4ec;
-  --store-accent: #c9f000;
-  --store-accent-ink: #0b0b0c;
-  --store-on-ink-muted: #b7b2a6;
-  --store-line-on-ink: rgba(247, 244, 236, 0.17);
-  --store-container: 1400px;
-  --store-gutter: 28px;
-  --store-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
-  min-height: 100dvh;
-  background: var(--bg);
-  color: var(--on-surface);
-  overflow-x: clip;
-}
-
-[data-theme="dark"] .store {
-  --bg: #0b0b0c;
-  --bg-dim: #080809;
-  --surface: #141416;
-  --surface-mid: #1b1b1e;
-  --surface-high: #252528;
-  --surface-highest: #323236;
-  --on-surface: #f5f2e9;
-  --on-surface-muted: #aaa59a;
-  --outline: #2d2d31;
-  --outline-hi: #5b5b55;
-  --primary: #f5f2e9;
-  --primary-solid: #f5f2e9;
-  --on-primary: #0b0b0c;
-  --primary-glow: rgba(245, 242, 233, 0.18);
-  --primary-glow-sm: rgba(245, 242, 233, 0.08);
-  --brand-orange: #ff6a4a;
-  --secondary: #ff6a4a;
-  --secondary-dim: #ff8a70;
-  --on-secondary: #1b0905;
-  --tertiary: #e8b95f;
-  --quaternary: #67c3c9;
-  --positive: #63c98a;
-  --error: #f28b84;
-  --nav-bg: rgba(11, 11, 12, 0.86);
-  --section-alt: #080809;
-  --scroll-track: #141416;
-  --scroll-thumb: #323236;
-  --scroll-thumb-hi: #c9f000;
-  --table-header-bg: #1b1b1e;
-  --table-header-fg: #f5f2e9;
-
-  --store-ink: #080809;
-  --store-paper: #f5f2e9;
-  --store-accent: #d7ff3e;
-  --store-accent-ink: #080809;
-  --store-on-ink-muted: #b7b2a6;
-  --store-line-on-ink: rgba(245, 242, 233, 0.17);
-}
+/* The storefront's own tokens now live in one place, `src/storefront-v2.css`,
+   where they were replaced wholesale: white and black, one red, no cream. The
+   bone-paper values that used to sit here are gone rather than overridden, so
+   there is no second, conflicting palette left in the build.
+   The admin and auth screens still read the `:root` system above. */
 
 .store .container-page {
   max-width: var(--store-container);
@@ -2193,8 +2109,8 @@ html[dir="rtl"] .ticker-track {
   gap: 9px;
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 10.5px;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2241,7 +2157,7 @@ html[dir="rtl"] .store-display {
 .store-section-title {
   margin-top: 10px;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.95;
@@ -2257,7 +2173,7 @@ html[dir="rtl"] .store-section-title {
 .store-section-lede {
   max-width: 46ch;
   margin-top: 10px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.65;
   color: var(--on-surface-muted);
 }
@@ -2269,8 +2185,8 @@ html[dir="rtl"] .store-section-title {
   flex: none;
   min-height: 40px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--on-surface);
@@ -2295,15 +2211,15 @@ html[dir="rtl"] .store-link-arrow:hover svg {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 50px;
-  padding: 0 24px;
+  min-height: 52px;
+  padding: 0 26px;
   border: 1px solid var(--on-surface);
   border-radius: 0;
   background: transparent;
   color: var(--on-surface);
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 500;
+  font-size: 11px;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.13em;
   text-transform: uppercase;
@@ -2547,13 +2463,8 @@ html[dir="rtl"] .store-wordmark {
   object-fit: contain;
 }
 
-.store-wordmark .mark {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  flex: none;
-  background: var(--store-accent);
-}
+/* The mark is an image now (see brand-mark.tsx) and takes its 30px box from the
+   rule above. The old 9px accent square it replaced is gone. */
 
 .store-nav {
   display: flex;
@@ -2568,8 +2479,8 @@ html[dir="rtl"] .store-wordmark {
   min-height: 44px;
   padding-block: 4px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 10.5px;
+  font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--on-surface-muted);
@@ -2645,11 +2556,12 @@ html[dir="rtl"] .store-wordmark {
 .store-mobile-menu {
   /* Portalled to <body>, outside the `.store` token scope, so every store token
      it reads is declared here with the same value as `.store`. */
-  --store-ink: #0b0b0c;
-  --store-paper: #f7f4ec;
-  --store-accent: #c9f000;
-  --store-on-ink-muted: #b7b2a6;
-  --store-line-on-ink: rgba(247, 244, 236, 0.17);
+  --store-ink: #0a0a0a;
+  --store-paper: #ffffff;
+  --store-accent: #ff2d00;
+  --store-accent-ink: #ffffff;
+  --store-on-ink-muted: rgba(255, 255, 255, 0.58);
+  --store-line-on-ink: rgba(255, 255, 255, 0.16);
   --store-gutter: 28px;
   --store-ease: cubic-bezier(0.22, 1, 0.36, 1);
   position: fixed;
@@ -2663,7 +2575,12 @@ html[dir="rtl"] .store-wordmark {
 }
 
 [data-theme="dark"] .store-mobile-menu {
-  --store-accent: #d7ff3e;
+  --store-ink: #ffffff;
+  --store-paper: #0a0a0a;
+  --store-accent: #ff4a22;
+  --store-accent-ink: #0a0a0a;
+  --store-on-ink-muted: rgba(10, 10, 10, 0.6);
+  --store-line-on-ink: rgba(10, 10, 10, 0.14);
 }
 
 @media (max-width: 767px) {
@@ -2722,7 +2639,7 @@ html[dir="rtl"] .store-wordmark {
   padding: 15px 0;
   border-bottom: 1px solid var(--store-line-on-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  font-size: clamp(2rem, 7.2vw, 3.4rem);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -3784,14 +3701,14 @@ html[dir="rtl"] .store-closing h2 {
 }
 
 .store-page-title {
-  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-size: clamp(2.75rem, 7.2vw, 6.4rem);
 }
 
 .store-page-count {
   flex: none;
   padding-bottom: 8px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--on-surface-muted);
@@ -3800,7 +3717,7 @@ html[dir="rtl"] .store-closing h2 {
 .store-page-lede {
   max-width: 58ch;
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--on-surface-muted);
 }
@@ -3926,7 +3843,7 @@ html[dir="rtl"] .store-closing h2 {
 
 .store-product-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.9rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 0.98;

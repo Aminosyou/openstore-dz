@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="DZ WEAR">
+  <title>DZ WEAR</title>
+  <!-- Panel badge: an octagon plate with the top-left and bottom-right corners
+       cut at 45 degrees. Reads as a printed manga patch, not a rounded app tile. -->
+  <path d="M14 0H50L64 14V50L50 64H14L0 50V14Z" fill="#0A0A0A"/>
+
+  <!-- Screentone: the corner dot field of a halftone. Vanishes below 32px,
+       which is intended - it is texture, not information. -->
+  <g fill="#FFFFFF" opacity="0.22">
+    <circle cx="11" cy="7" r="1.15"/>
+    <circle cx="16" cy="7" r="1.15"/>
+    <circle cx="21" cy="7" r="1.15"/>
+    <circle cx="16" cy="11" r="1.15"/>
+    <circle cx="21" cy="11" r="1.15"/>
+    <circle cx="26" cy="11" r="1.15"/>
+  </g>
+
+  <!-- D: paper stock, flat, heavy. No shading - a woodblock letter. -->
+  <path d="M15 20H23A12.5 12.5 0 0 1 23 45H15Z" fill="none" stroke="#FFFFFF"
+        stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Z: the signature. #FF2D00 is the brand red and the only colour the
+       mark carries. -->
+  <path d="M44 20H55L44 45H55" fill="none" stroke="#FF2D00"
+        stroke-width="5.5" stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- The slash: the bottom-right corner is knocked off the plate and floats a
+       hairline away from it, the way a panel break cuts a frame in manga. This
+       is the mark's one gesture - it is not decoration, it is the silhouette. -->
+  <path d="M55 64H64V55Z" fill="#0A0A0A"/>
+</svg>

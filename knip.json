@@ -1,7 +1,16 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": ["src/routes/**/*.tsx", "scripts/**/*.ts", "scripts/**/*.mjs", "eslint-rules/**/*.mjs"],
-  "project": ["src/**/*.{ts,tsx}", "scripts/**/*.{ts,mjs}", "eslint-rules/**/*.mjs", "src/**/*.css"],
-  "ignore": ["src/lib/supabase/types.ts", "src/components/ui/**"],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "scripts/**/*.{ts,mjs}",
+    "eslint-rules/**/*.mjs",
+    "src/**/*.css"
+  ],
+  "ignore": [
+    "src/lib/supabase/types.ts",
+    "src/components/ui/**",
+    "src/components/storefront/dz-logo-3d.tsx"
+  ],
   "ignoreBinaries": ["ffmpeg", "ffprobe"]
 }

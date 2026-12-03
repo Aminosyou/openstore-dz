@@ -16,7 +16,7 @@ import type { UniverseKey } from "./universe-sections";
  * and `football-design` categories are honoured the same way.
  *
  * Exactly one universe per product, in the order Anime, Football, Algeria
- * Design, Streetwear: the first match wins, and a piece that mentions nothing
+ * Design, Fitness, Streetwear: the first match wins, and a piece that mentions nothing
  * specific is Streetwear, the shop's general fashion floor. That keeps each
  * universe's catalogue clean instead of showing the same piece on several
  * shelves.
@@ -40,9 +40,23 @@ const ALGERIA_WORDS = [
   "تصميم جزائري",
   "تصميم جزايري",
 ];
+/** Training vocabulary. Bare "sport" is left out on purpose: it would pull a
+    tracksuit meant for the street onto the gym floor. */
+const FITNESS_WORDS = [
+  "fitness",
+  "gym",
+  "workout",
+  "training",
+  "musculation",
+  "crossfit",
+  "رياضة",
+  "لياقة",
+  "جيم",
+];
 
 /** A category slug the admin uses to file a piece; the safest signal there is. */
 const ANIME_CATEGORY = /^anime(-|$)/;
+const FITNESS_CATEGORY = /^fitness(-|$)/;
 const SERIES_CATEGORY = /^anime-(.+)$/;
 
 function textOf(product: CatalogueProduct): string {
@@ -107,6 +121,8 @@ export function productFacets(product: CatalogueProduct): ProductFacets {
     themes.length > 0 ||
     categorySlug === "algeria-design" ||
     ALGERIA_WORDS.some((word) => hasAlias(text, word));
+  const fitness =
+    FITNESS_CATEGORY.test(categorySlug) || FITNESS_WORDS.some((word) => hasAlias(text, word));
 
   const universes: UniverseKey[] = anime
     ? ["anime"]
@@ -114,7 +130,9 @@ export function productFacets(product: CatalogueProduct): ProductFacets {
       ? ["football"]
       : algeria
         ? ["algeria"]
-        : ["streetwear"];
+        : fitness
+          ? ["fitness"]
+          : ["streetwear"];
 
   return { universes, clubs, series, themes, types, vibes };
 }

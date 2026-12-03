@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/ui/feedback";
 import { translate } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDateTime, formatDzd } from "@/lib/format";
+import { localizeVariantLabel } from "@/lib/colour-labels";
 import { ORDER_FLOW, isTerminal, trackOrder } from "@/lib/order";
 import { wilayaLabel } from "@/lib/wilayas";
 import { cn } from "@/lib/utils";
@@ -80,7 +81,10 @@ function OrderPage() {
                     <span>
                       <span className="block">{item.product_name}</span>
                       <span className="text-xs text-on-surface-muted">
-                        {item.variant_label} × {item.quantity}
+                        {item.variant_label
+                          ? localizeVariantLabel(locale, item.variant_label)
+                          : "—"}{" "}
+                        × {item.quantity}
                       </span>
                     </span>
                     <span className="shrink-0 font-mono text-xs" dir="ltr">

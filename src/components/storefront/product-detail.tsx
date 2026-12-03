@@ -23,6 +23,7 @@ import { ProductGallery } from "./product-gallery";
 import { PurchasePanel, StockLine } from "./product-purchase";
 import { QuickOrder } from "./quick-order";
 import { localized } from "@/lib/i18n";
+import { colourLabel } from "@/lib/colour-labels";
 import { ColourPicker, SizePicker } from "./variant-picker";
 
 /**
@@ -79,7 +80,7 @@ export function ProductDetail({ product }: { product: CatalogueProduct }) {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <ProductGallery
             images={images}
-            alt={choice.colour ? `${name} — ${choice.colour}` : name}
+            alt={choice.colour ? `${name} — ${colourLabel(locale, choice.colour)}` : name}
             active={activeImage}
             onSelect={setActiveImage}
           />

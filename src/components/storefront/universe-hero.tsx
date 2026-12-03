@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
-import { productImage } from "@/lib/queries";
+import { productImage, useStoreSettings } from "@/lib/queries";
 import { UNIVERSES, universeConfig, type UniverseCatalog, type UniverseKey } from "@/lib/universes";
 
 /**
@@ -23,6 +23,7 @@ export function UniverseHero({
   ctaKey?: TranslationKey;
 }) {
   const { t } = useI18n();
+  const { data: settings } = useStoreSettings();
   const config = universeConfig(universe);
   const image = catalog.members.map((product) => productImage(product)).find(Boolean) ?? null;
   const shelves = catalog.sections.reduce(
@@ -82,7 +83,9 @@ export function UniverseHero({
               <span>{t("home.hero.fallback")}</span>
             </div>
           )}
-          <span className="u-mark">OPENSTORE DZ — {config.index}</span>
+          <span className="u-mark">
+            {settings?.name ?? "DZ WEAR"} — {config.index}
+          </span>
         </div>
       </div>
     </section>

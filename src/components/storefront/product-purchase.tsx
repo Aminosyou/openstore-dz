@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Check, MessageCircle, Package, ShoppingBag } from "lucide-react";
+import { localizeVariantLabel } from "@/lib/colour-labels";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
 import { MAX_PER_LINE, useCart } from "@/lib/cart";
@@ -98,7 +99,7 @@ export function PurchasePanel({
     settings?.whatsapp,
     [
       t("store.waOrderIntro"),
-      `${name}${selected ? ` — ${variantLabel(selected)}` : ""}`,
+      `${name}${selected ? ` — ${localizeVariantLabel(locale, variantLabel(selected))}` : ""}`,
       `${quantity} × ${formatDzd(selected?.price ?? 0, locale)}`,
       pageUrl,
     ]
@@ -125,7 +126,7 @@ export function PurchasePanel({
   };
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="store-purchase flex flex-col gap-3">
       <div className="flex items-stretch gap-2">
         <span className="ci-qty !h-12">
           <button

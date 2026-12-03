@@ -3,7 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { ErrorState, ProductSkeleton } from "@/components/ui/feedback";
 import { useI18n } from "@/lib/i18n-context";
 import { useUniverseFeed } from "@/lib/universe-feed";
+import { productImage } from "@/lib/queries";
 import { ANIME_TABS, animeCounts, filterAnime, type AnimeTab } from "@/lib/anime-shop";
+import { universeConfig } from "@/lib/universes";
 import { ProductGrid } from "./product-card";
 
 const TAB_LABEL = {
@@ -51,43 +53,61 @@ export function AnimeShop({ tab }: { tab: AnimeTab }) {
     );
   }
 
+  // The first piece with a photograph heads the page. It is the shop's own
+  // image, used as the universe's opening frame, not a campaign shot.
+  const heroImage = members.map((product) => productImage(product)).find(Boolean) ?? null;
+
   return (
-    <div className="container-page py-10 sm:py-14">
-      <header className="anime-shop-head">
-        <p className="store-eyebrow">{t("universe.anime.kicker")}</p>
-        <h1 className="store-page-title">{t("anime.shop.title")}</h1>
-        <p className="store-section-lede">{t("anime.shop.intro")}</p>
-      </header>
+    <div
+      data-universe="anime"
+      style={{ "--u-accent": universeConfig("anime").accent } as React.CSSProperties}
+    >
+      <section className="dz-anime-hero">
+        <div className="dz-anime-hero-copy">
+          <p className="dz-eyebrow">{t("universe.anime.kicker")}</p>
+          <h1 className="dz-anime-title">{t("anime.shop.title")}</h1>
+          <p className="dz-anime-lede">{t("anime.shop.intro")}</p>
+        </div>
+        {heroImage && (
+          <div className="dz-anime-hero-media">
+            <img src={heroImage} alt="" loading="eager" decoding="async" />
+          </div>
+        )}
+      </section>
 
-      <nav className="anime-tabs" aria-label={t("anime.shop.tabsAria")}>
-        {ANIME_TABS.map((key) => (
-          <Link
-            key={key}
-            to="/anime"
-            search={{ type: key }}
-            className="anime-tab"
-            data-active={tab === key || undefined}
-            aria-current={tab === key ? "page" : undefined}
-          >
-            {t(TAB_LABEL[key])}
-            <span className="anime-tab-count">{counts[key]}</span>
-          </Link>
-        ))}
-      </nav>
-
-      {products.length > 0 ? (
-        <ProductGrid products={products} />
-      ) : (
-        <div className="anime-empty">
-          <h2>{t("anime.empty.title")}</h2>
-          <p>{t(tab === "all" ? "anime.empty.bodyAll" : "anime.empty.body")}</p>
-          {tab !== "all" && (
-            <Link to="/anime" search={{ type: "all" }} className="store-btn store-btn--fill">
-              {t("anime.tab.all")}
+      <div className="container-page">
+        <nav className="anime-tabs" aria-label={t("anime.shop.tabsAria")}>
+          {ANIME_TABS.map((key) => (
+            <Link
+              key={key}
+              to="/anime"
+              search={{ type: key }}
+              className="anime-tab"
+              data-active={tab === key || undefined}
+              aria-current={tab === key ? "page" : undefined}
+            >
+              {t(TAB_LABEL[key])}
+              <span className="anime-tab-count">{counts[key]}</span>
             </Link>
+          ))}
+        </nav>
+
+        <div className="pb-16">
+          {products.length > 0 ? (
+            <ProductGrid products={products} />
+          ) : (
+            <div className="anime-empty">
+              <h2>{t("anime.empty.title")}</h2>
+              <p>{t(tab === "all" ? "anime.empty.bodyAll" : "anime.empty.body")}</p>
+              {tab !== "all" && (
+                <Link to="/anime" search={{ type: "all" }} className="store-btn store-btn--fill">
+                  {t("anime.tab.all")}
+                </Link>
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

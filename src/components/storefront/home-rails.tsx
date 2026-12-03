@@ -44,7 +44,7 @@ export function ProductRail({
             <ArrowUpRight size={14} aria-hidden="true" />
           </Link>
         </div>
-        <ProductGrid products={products} />
+        <ProductGrid products={products} stagger />
       </div>
     </section>
   );
@@ -106,7 +106,7 @@ export function CollectionGrid({ collections }: { collections: CollectionItem[] 
   );
 }
 
-/** The four universes, each using the first piece the catalogue can answer. */
+/** The five universes, each using the first piece the catalogue can answer. */
 export function UniverseGrid({ products }: { products: CatalogueProduct[] }) {
   const { t } = useI18n();
 
@@ -120,40 +120,49 @@ export function UniverseGrid({ products }: { products: CatalogueProduct[] }) {
   };
 
   return (
-    <section id="universes" className="store-section scroll-mt-24">
-      <div className="container-page">
-        <div className="store-section-head">
-          <div>
-            <p className="store-eyebrow">{t("home.universes.eyebrow")}</p>
-            <h2 className="store-section-title">{t("home.universes.title")}</h2>
-            <p className="store-section-lede">{t("home.universes.body")}</p>
-          </div>
-        </div>
+    <section id="universes" className="dz-worlds scroll-mt-24">
+      <div className="dz-worlds-head container-page">
+        <p className="dz-eyebrow">{t("home.universes.eyebrow")}</p>
+        <h2 className="dz-h2">{t("home.universes.title")}</h2>
+        <p className="dz-lede">{t("home.universes.body")}</p>
+      </div>
 
-        <div className="store-universe-grid">
-          {UNIVERSES.map((universe) => {
-            const image = imageFor(universe.key);
-            return (
-              <Link
-                key={universe.key}
-                to={universe.to}
-                className="store-universe-card"
-                style={{ "--u-accent": universe.accent } as CSSProperties}
-              >
-                {image && <img src={image} alt="" loading="lazy" decoding="async" />}
-                <span className="u-index">{universe.index}</span>
-                <span className="u-kicker">{t(universe.kickerKey)}</span>
-                <span className="u-title">{t(universe.labelKey)}</span>
-                <span className="u-body">{t(universe.bodyKey)}</span>
-                <span className="u-link">
+      <div className="dz-worlds-grid container-page">
+        {UNIVERSES.map((universe) => {
+          const image = imageFor(universe.key);
+          const count = members(universe.key).length;
+          return (
+            <Link
+              key={universe.key}
+              to={universe.to}
+              className={`dz-world ${image ? "has-image" : "no-image"}`}
+              style={{ "--u-accent": universe.accent } as CSSProperties}
+            >
+              <span className="dz-world-media">
+                {image ? (
+                  <img src={image} alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span className="dz-world-ghost" aria-hidden="true">
+                    {universe.index}
+                  </span>
+                )}
+              </span>
+
+              <span className="dz-world-body">
+                <span className="dz-world-top">
+                  <span className="dz-world-index">{universe.index}</span>
+                  <span className="dz-world-count">{t("home.universes.count", { count })}</span>
+                </span>
+                <span className="dz-world-desc">{t(universe.bodyKey)}</span>
+                <span className="dz-world-title">{t(universe.labelKey)}</span>
+                <span className="dz-world-cta">
                   {t("home.universes.enter")}
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </span>
-                <span className="u-line" aria-hidden="true" />
-              </Link>
-            );
-          })}
-        </div>
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

@@ -7,6 +7,7 @@ import { useStoreSettings } from "@/lib/queries";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "./brand-mark";
 import { SiteMobileMenu } from "./site-mobile-menu";
 import { isStoreNavActive, useStoreNavLinks } from "./site-nav";
 
@@ -26,16 +27,18 @@ export function SiteHeader() {
   const links = useStoreNavLinks();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
 
-  const storeName = settings?.name?.trim() || t("app.tagline");
+  // While the settings query is still in flight the name is unknown. Showing a
+  // placeholder would put a word that is not the brand in the masthead for the
+  // second or two a cold page needs, so the mark stands alone until it resolves.
+  const storeName = settings?.name?.trim() ?? "";
   const isActive = (link: (typeof links)[number]) => isStoreNavActive(link, pathname);
 
   return (
     <header className="store-header">
       <div className="container-page store-header-inner">
-        <Link to="/" className="store-wordmark" aria-label={storeName}>
-          <span className="mark" aria-hidden="true" />
-          {settings?.logo_url && <img src={settings.logo_url} alt="" />}
-          <span className="truncate">{storeName}</span>
+        <Link to="/" className="store-wordmark" aria-label={storeName || t("app.name")}>
+          <BrandMark src={settings?.logo_url} />
+          {storeName && <span className="truncate">{storeName}</span>}
         </Link>
 
         <nav className="store-nav" aria-label={t("nav.menu")}>

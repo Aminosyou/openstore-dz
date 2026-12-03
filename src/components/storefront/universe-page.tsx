@@ -63,7 +63,7 @@ export function UniversePage({ universe }: { universe: UniverseKey }) {
   const selectionLabel = entry ? entryLabel(entry, locale, t) : null;
 
   return (
-    <div>
+    <div data-universe={universe}>
       <UniverseHero catalog={catalog} universe={universe} />
 
       <UniverseFacets

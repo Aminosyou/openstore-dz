@@ -1,6 +1,6 @@
 {
-  "name": "OpenStore DZ",
-  "short_name": "OpenStore",
+  "name": "DZ WEAR",
+  "short_name": "DZ WEAR",
   "description": "متجر إلكتروني مع الدفع عند الاستلام والتوصيل إلى 69 ولاية.",
   "lang": "ar",
   "dir": "rtl",
@@ -8,8 +8,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4efe6",
-  "theme_color": "#171512",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
   "categories": ["shopping", "business"],
   "icons": [
     {

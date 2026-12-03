@@ -6,6 +6,7 @@ import { enShop } from "./en.shop";
 import { enAi } from "./en.ai";
 import { enTelegram } from "./en.telegram";
 import { enAccount } from "./en.account";
+import { enChrome } from "./en.chrome";
 
 /** Mirrors the Arabic keys exactly; a missing key is a compile error. */
 export const en: Record<TranslationKey, string> = {
@@ -16,4 +17,5 @@ export const en: Record<TranslationKey, string> = {
   ...enAi,
   ...enTelegram,
   ...enAccount,
+  ...enChrome,
 };

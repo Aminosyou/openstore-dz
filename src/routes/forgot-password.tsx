@@ -6,9 +6,15 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { explainPasswordError, sendResetLink } from "@/lib/account";
 import { useI18n } from "@/lib/i18n-context";
+import { translate } from "@/lib/i18n";
 
 export const Route = createFileRoute("/forgot-password")({
-  head: () => ({ meta: [{ title: "Password" }, { name: "robots", content: "noindex" }] }),
+  head: ({ match }) => ({
+    meta: [
+      { title: translate(match.context.locale, "account.forgotTitle") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: ForgotPage,
 });
 

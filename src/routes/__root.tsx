@@ -10,13 +10,15 @@ import "@fontsource-variable/outfit";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles.css";
+import "../storefront-v2.css";
 import cairoArabic from "@fontsource-variable/cairo/files/cairo-arabic-wght-normal.woff2?url";
 import geistLatin from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import outfitLatin from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
 
 import { themeBootstrapScript } from "@/lib/theme";
-import { localeBootstrapScript } from "@/lib/i18n";
+import { localeBootstrapScript, translate } from "@/lib/i18n";
 import { readLocale } from "@/lib/locale-cookie";
+import { storeSettingsQuery } from "@/lib/queries";
 import { I18nProvider, useI18n } from "@/lib/i18n-context";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
@@ -27,20 +29,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   // Runs on the server for the first request and in the browser after, reading
   // the same cookie both times.
   beforeLoad: () => ({ locale: readLocale() }),
+  // The shop's name, logo and delivery terms are chrome on every storefront
+  // page, so they are fetched once here instead of being left to each route.
+  // Without this the masthead showed the mark alone for the first seconds of a
+  // cold page while the settings query resolved in the browser.
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(storeSettingsQuery()).catch(() => null);
+  },
   head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { name: "theme-color", content: "#171512" },
+      { name: "theme-color", content: "#0a0a0a" },
       // Default title, overridden by whichever route matches. Without this a
       // route that forgets one — or the 404 page — ships an empty <title>, which
       // axe flags and which browsers render as the raw URL.
-      { title: "OpenStore DZ" },
+      { title: "DZ WEAR" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "DZ WEAR" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/svg+xml", href: "/brand/dzwear-favicon.svg" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
       { rel: "icon", type: "image/png", sizes: "512x512", href: "/icon-512.png" },
@@ -98,7 +108,12 @@ function RootComponent() {
         <AuthProvider>
           <CartProvider>
             <Outlet />
-            <Toaster position="top-center" richColors closeButton />
+            <Toaster
+              position="top-center"
+              richColors
+              closeButton
+              customAriaLabel={translate(locale, "a11y.notifications")}
+            />
             <ServiceWorkerRegistrar />
           </CartProvider>
         </AuthProvider>

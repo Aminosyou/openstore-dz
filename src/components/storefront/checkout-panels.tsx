@@ -2,6 +2,7 @@ import { Banknote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/form";
 import { useCart } from "@/lib/cart";
+import { localizeVariantLabel } from "@/lib/colour-labels";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
 import { WILAYAS } from "@/lib/wilayas";
@@ -159,7 +160,10 @@ export function CheckoutSummary({
 }) {
   const { t, locale } = useI18n();
   const { items, subtotal } = useCart();
-  const total = subtotal + deliveryFee;
+  // Until a wilaya is chosen the delivery row reads "calculated at payment",
+  // so the total must not quietly include the flat fallback fee: the lines on
+  // screen would not add up. The fee joins the total as soon as one is picked.
+  const total = subtotal + (hasWilaya ? deliveryFee : 0);
 
   return (
     <aside className="flex flex-col gap-4 self-start rounded-[2px] border border-outline bg-surface p-6 lg:sticky lg:top-24">
@@ -171,7 +175,7 @@ export function CheckoutSummary({
             <span className="min-w-0">
               <span className="line-clamp-2">{line.name}</span>
               <span className="block text-xs text-on-surface-muted">
-                {line.variantLabel} × {line.quantity}
+                {localizeVariantLabel(locale, line.variantLabel ?? "")} × {line.quantity}
               </span>
             </span>
             <span className="shrink-0 font-mono text-xs" dir="ltr">

@@ -22,7 +22,10 @@ function product(overrides: Partial<CatalogueProduct> = {}): CatalogueProduct {
   } as CatalogueProduct;
 }
 
-const counts = (slug: string, universe: "anime" | "streetwear" | "algeria" | "football") =>
+const counts = (
+  slug: string,
+  universe: "anime" | "streetwear" | "algeria" | "football" | "fitness",
+) =>
   Object.fromEntries(
     buildUniverse([product({ slug, name: slug, name_fr: slug })], universe).sections.flatMap(
       (section) => section.entries.map((row) => [row.entry.id, row.count]),
@@ -31,7 +34,7 @@ const counts = (slug: string, universe: "anime" | "streetwear" | "algeria" | "fo
 
 describe("declared structure", () => {
   it("keeps every shelf when the catalogue is empty", () => {
-    for (const universe of ["anime", "streetwear", "algeria", "football"] as const) {
+    for (const universe of ["anime", "streetwear", "algeria", "football", "fitness"] as const) {
       const catalog = buildUniverse([], universe);
       expect(catalog.members).toHaveLength(0);
       expect(catalog.sections).toHaveLength(UNIVERSE_SECTIONS[universe].length);
@@ -209,5 +212,35 @@ describe("a city name is a theme, not a club", () => {
     const hoodie = product({ slug: "barca", name: "Hoodie Barcelone" });
     expect(productFacets(hoodie).universes).toEqual(["football"]);
     expect(productFacets(hoodie).clubs).toEqual(["barcelona"]);
+  });
+});
+
+describe("the Fitness universe", () => {
+  it("declares its six categories in the order the shop presents them", () => {
+    const fitness = buildUniverse([], "fitness");
+    expect(fitness.sections).toHaveLength(1);
+    expect(fitness.sections[0].entries.map((row) => row.entry.id)).toEqual([
+      "type:tee",
+      "type:tee-oversize",
+      "type:hoodie",
+      "type:tracksuit",
+      "category:shorts",
+      "category:accessories",
+    ]);
+    for (const row of fitness.sections[0].entries) expect(row.count).toBe(0);
+  });
+
+  it("files a training piece under Fitness instead of the Streetwear floor", () => {
+    const tee = product({ slug: "gym-tee", name: "Oversized gym training t-shirt" });
+    expect(productFacets(tee).universes).toEqual(["fitness"]);
+
+    const byShelf = Object.fromEntries(
+      buildUniverse([tee], "fitness").sections.flatMap((section) =>
+        section.entries.map((row) => [row.entry.id, row.count]),
+      ),
+    );
+    expect(byShelf["type:tee"]).toBe(1);
+    expect(byShelf["type:tee-oversize"]).toBe(1);
+    expect(byShelf["type:hoodie"]).toBe(0);
   });
 });

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { LoadingState } from "@/components/ui/feedback";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n-context";
+import { translate } from "@/lib/i18n";
 
 /** A photo upload link opened while signed out comes back here after sign-in. */
 function returnTo(): string | undefined {
@@ -16,7 +17,12 @@ function returnTo(): string | undefined {
 }
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "لوحة التحكم" }, { name: "robots", content: "noindex" }] }),
+  head: ({ match }) => ({
+    meta: [
+      { title: translate(match.context.locale, "admin.dashboard.title") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: AdminLayout,
 });
 

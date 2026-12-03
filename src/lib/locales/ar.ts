@@ -5,6 +5,7 @@ import { arShop } from "./ar.shop";
 import { arAi } from "./ar.ai";
 import { arTelegram } from "./ar.telegram";
 import { arAccount } from "./ar.account";
+import { arChrome } from "./ar.chrome";
 
 /**
  * Arabic, the reference locale.
@@ -23,4 +24,5 @@ export const ar = {
   ...arAi,
   ...arTelegram,
   ...arAccount,
+  ...arChrome,
 };

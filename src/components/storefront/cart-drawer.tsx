@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useCart, type CartItem } from "@/lib/cart";
+import { localizeVariantLabel } from "@/lib/colour-labels";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
 import { useStoreSettings } from "@/lib/queries";
@@ -164,7 +165,9 @@ function CartLine({ line }: { line: CartItem }) {
         >
           {line.name}
         </Link>
-        {line.variantLabel && <span className="ci-meta block">{line.variantLabel}</span>}
+        {line.variantLabel && (
+          <span className="ci-meta block">{localizeVariantLabel(locale, line.variantLabel)}</span>
+        )}
 
         <span className="flex items-center justify-between gap-2">
           <span className="ci-qty">

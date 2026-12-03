@@ -5,11 +5,12 @@ import { SERIES } from "./universe-series";
 import { labelFor, type Named } from "./universe-taxonomy";
 
 /**
- * The declared shape of the four universes.
+ * The declared shape of the five universes.
  *
  * The shop's structure is a decision, not a consequence of what happens to be
  * in stock: Anime has five series and "Other anime", Football has European and
- * Algerian clubs, Streetwear has its eight shelves. Declaring the shelves here
+ * Algerian clubs, Streetwear has its eight shelves, Fitness its six categories. Declaring
+ * the shelves here
  * means an empty one still exists, with a count of zero and a clean empty state,
  * instead of vanishing until the first product arrives.
  *
@@ -18,7 +19,7 @@ import { labelFor, type Named } from "./universe-taxonomy";
  * second category column.
  */
 
-export type UniverseKey = "anime" | "streetwear" | "algeria" | "football";
+export type UniverseKey = "anime" | "streetwear" | "algeria" | "football" | "fitness";
 
 export type EntryMatch =
   | { kind: "series"; key: string }
@@ -210,6 +211,35 @@ export const UNIVERSE_SECTIONS: Record<UniverseKey, UniverseSection[]> = {
         typeEntry("hoodie", "universe.type.hoodie"),
         typeEntry("tracksuit", "universe.type.tracksuit"),
         typeEntry("sweatshirt", "universe.type.sweatshirt"),
+      ],
+    },
+  ],
+  fitness: [
+    {
+      id: "categories",
+      labelKey: "universe.fitness.categories",
+      layout: "chips",
+      entries: [
+        typeEntry("tee", "universe.fitness.gymTee"),
+        {
+          id: "type:tee-oversize",
+          labelKey: "universe.fitness.trainingTee",
+          all: [
+            { kind: "type", key: "tee" },
+            { kind: "vibe", key: "oversize" },
+          ],
+        },
+        typeEntry("hoodie", "universe.fitness.hoodie"),
+        typeEntry("tracksuit", "universe.fitness.joggers"),
+        categoryEntry("shorts", "universe.fitness.shorts"),
+        {
+          id: "category:accessories",
+          labelKey: "universe.fitness.accessories",
+          any: [
+            { kind: "category", slug: "accessories" },
+            { kind: "category", slug: "bags" },
+          ],
+        },
       ],
     },
   ],

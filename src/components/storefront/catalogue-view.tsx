@@ -68,7 +68,11 @@ export function CatalogueView({
         <p className="store-eyebrow">{eyebrow ?? t("catalogue.eyebrow")}</p>
         <div className="store-page-head-row">
           <h1 className="store-display store-page-title">{heading}</h1>
-          <span className="store-page-count">{t("catalogue.resultsCount", { count: total })}</span>
+          <span className="store-page-count">
+            {t(total === 1 ? "catalogue.resultsCountOne" : "catalogue.resultsCount", {
+              count: total,
+            })}
+          </span>
         </div>
         {subheading && <p className="store-page-lede">{subheading}</p>}
       </header>

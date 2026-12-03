@@ -5,13 +5,19 @@ import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/form";
 import { LoadingState } from "@/components/ui/feedback";
 import { useI18n } from "@/lib/i18n-context";
+import { translate } from "@/lib/i18n";
 import { useAuth } from "@/lib/auth";
 import { getSupabase } from "@/lib/supabase/client";
 import { isEmptyDatabaseError } from "@/lib/supabase/health";
 import { SetupCheck } from "@/components/setup-check";
 
 export const Route = createFileRoute("/setup")({
-  head: () => ({ meta: [{ title: "إعداد المتجر" }, { name: "robots", content: "noindex" }] }),
+  head: ({ match }) => ({
+    meta: [
+      { title: translate(match.context.locale, "setup.pageTitle") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   component: SetupPage,
 });
 

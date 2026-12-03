@@ -6,6 +6,7 @@ import { frShop } from "./fr.shop";
 import { frAi } from "./fr.ai";
 import { frTelegram } from "./fr.telegram";
 import { frAccount } from "./fr.account";
+import { frChrome } from "./fr.chrome";
 
 /** Mirrors the Arabic keys exactly; a missing key is a compile error. */
 export const fr: Record<TranslationKey, string> = {
@@ -16,4 +17,5 @@ export const fr: Record<TranslationKey, string> = {
   ...frAi,
   ...frTelegram,
   ...frAccount,
+  ...frChrome,
 };

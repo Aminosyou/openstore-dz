@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n-context";
 import { useStoreSettings } from "@/lib/queries";
 import { localized } from "@/lib/i18n";
+import { BrandMark } from "./brand-mark";
 import { SocialLinks } from "./social-links";
 import { formatDzd } from "@/lib/format";
 import { waLink } from "@/lib/whatsapp";
@@ -10,7 +11,7 @@ import { waLink } from "@/lib/whatsapp";
 /**
  * Storefront footer.
  *
- * The editorial close of the page: wordmark, the four universes, the real
+ * The editorial close of the page: wordmark, the five universes, the real
  * service terms and the trader's identity. Algerian law 18-05 (article 11) and
  * law 18-07 require a commercial site to publish the trader's identity, contact
  * details, delivery terms and return policy, so every field comes from
@@ -42,7 +43,7 @@ export function SiteFooter() {
       <div className="container-page store-footer-grid">
         <div>
           <Link to="/" className="store-wordmark">
-            <span className="mark" aria-hidden="true" />
+            <BrandMark src={settings?.logo_url} />
             <span>{storeName}</span>
           </Link>
           {(tagline || description) && (
@@ -62,6 +63,7 @@ export function SiteFooter() {
             <Link to="/streetwear">{t("nav.streetwear")}</Link>
             <Link to="/algeria-design">{t("nav.algeriaDesign")}</Link>
             <Link to="/football">{t("nav.football")}</Link>
+            <Link to="/fitness">{t("nav.fitness")}</Link>
           </nav>
         </div>
 

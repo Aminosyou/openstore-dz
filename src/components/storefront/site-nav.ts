@@ -2,12 +2,20 @@ import { useI18n } from "@/lib/i18n-context";
 
 /** A primary storefront destination. `shop` marks the catalogue family. */
 export type StoreNavLink = {
-  to: "/" | "/catalogue" | "/anime" | "/streetwear" | "/algeria-design" | "/football" | "/track";
+  to:
+    | "/"
+    | "/catalogue"
+    | "/anime"
+    | "/streetwear"
+    | "/algeria-design"
+    | "/football"
+    | "/fitness"
+    | "/track";
   label: string;
   shop?: boolean;
 };
 
-/** The primary destinations, in reading order: home, shop, the four universes, tracking. */
+/** The primary destinations, in reading order: home, shop, the five universes, tracking. */
 export function useStoreNavLinks(): StoreNavLink[] {
   const { t } = useI18n();
   return [
@@ -17,6 +25,7 @@ export function useStoreNavLinks(): StoreNavLink[] {
     { to: "/streetwear", label: t("nav.streetwear") },
     { to: "/algeria-design", label: t("nav.algeriaDesign") },
     { to: "/football", label: t("nav.football") },
+    { to: "/fitness", label: t("nav.fitness") },
     { to: "/track", label: t("nav.trackOrder") },
   ];
 }

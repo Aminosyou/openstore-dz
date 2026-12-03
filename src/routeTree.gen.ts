@@ -15,6 +15,7 @@ import { Route as AlgeriaDesignRouteImport } from './routes/algeria-design'
 import { Route as AnimeRouteImport } from './routes/anime'
 import { Route as CatalogueRouteImport } from './routes/catalogue'
 import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as FitnessRouteImport } from './routes/fitness'
 import { Route as FootballRouteImport } from './routes/football'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
@@ -72,6 +73,11 @@ const CatalogueRoute = CatalogueRouteImport.update({
 const CheckoutRoute = CheckoutRouteImport.update({
   id: '/checkout',
   path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FitnessRoute = FitnessRouteImport.update({
+  id: '/fitness',
+  path: '/fitness',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FootballRoute = FootballRouteImport.update({
@@ -223,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/anime': typeof AnimeRoute
   '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
+  '/fitness': typeof FitnessRoute
   '/football': typeof FootballRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -258,6 +265,7 @@ export interface FileRoutesByTo {
   '/anime': typeof AnimeRoute
   '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
+  '/fitness': typeof FitnessRoute
   '/football': typeof FootballRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -295,6 +303,7 @@ export interface FileRoutesById {
   '/anime': typeof AnimeRoute
   '/catalogue': typeof CatalogueRoute
   '/checkout': typeof CheckoutRoute
+  '/fitness': typeof FitnessRoute
   '/football': typeof FootballRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -333,6 +342,7 @@ export interface FileRouteTypes {
     | '/anime'
     | '/catalogue'
     | '/checkout'
+    | '/fitness'
     | '/football'
     | '/forgot-password'
     | '/login'
@@ -368,6 +378,7 @@ export interface FileRouteTypes {
     | '/anime'
     | '/catalogue'
     | '/checkout'
+    | '/fitness'
     | '/football'
     | '/forgot-password'
     | '/login'
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/anime'
     | '/catalogue'
     | '/checkout'
+    | '/fitness'
     | '/football'
     | '/forgot-password'
     | '/login'
@@ -441,6 +453,7 @@ export interface RootRouteChildren {
   AnimeRoute: typeof AnimeRoute
   CatalogueRoute: typeof CatalogueRoute
   CheckoutRoute: typeof CheckoutRoute
+  FitnessRoute: typeof FitnessRoute
   FootballRoute: typeof FootballRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
@@ -501,6 +514,13 @@ declare module '@tanstack/react-router' {
       path: '/checkout'
       fullPath: '/checkout'
       preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fitness': {
+      id: '/fitness'
+      path: '/fitness'
+      fullPath: '/fitness'
+      preLoaderRoute: typeof FitnessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/football': {
@@ -741,6 +761,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnimeRoute: AnimeRoute,
   CatalogueRoute: CatalogueRoute,
   CheckoutRoute: CheckoutRoute,
+  FitnessRoute: FitnessRoute,
   FootballRoute: FootballRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,

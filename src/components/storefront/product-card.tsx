@@ -131,9 +131,23 @@ function ProductCard({ product }: { product: CatalogueProduct }) {
   );
 }
 
-export function ProductGrid({ products }: { products: CatalogueProduct[] }) {
+export function ProductGrid({
+  products,
+  stagger = false,
+}: {
+  products: CatalogueProduct[];
+  /** Featured rails offset the middle column so the row reads as a spread. */
+  stagger?: boolean;
+}) {
+  // A rail with one or two pieces must not render as a four-column grid with
+  // holes in it. The count lets the stylesheet keep the card at its own size
+  // instead of stretching it to fill the row.
   return (
-    <div className="product-grid">
+    <div
+      className="product-grid"
+      data-count={Math.min(products.length, 4)}
+      data-stagger={stagger || undefined}
+    >
       {products.map((product) => (
         <ProductCard key={product.id} product={product} />
       ))}
