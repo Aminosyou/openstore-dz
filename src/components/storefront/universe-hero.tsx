@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { TranslationKey } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
 import { productImage, useStoreSettings } from "@/lib/queries";
+import { UNIVERSE_CAMPAIGN } from "@/lib/universe-images";
 import { UNIVERSES, universeConfig, type UniverseCatalog, type UniverseKey } from "@/lib/universes";
 
 /**
@@ -25,6 +26,9 @@ export function UniverseHero({
   const { t } = useI18n();
   const { data: settings } = useStoreSettings();
   const config = universeConfig(universe);
+  // A universe with its own campaign photograph shows it; otherwise the first
+  // real photograph the catalogue can answer.
+  const campaign = UNIVERSE_CAMPAIGN[universe]?.hero ?? null;
   const image = catalog.members.map((product) => productImage(product)).find(Boolean) ?? null;
   const shelves = catalog.sections.reduce(
     (total, section) => total + section.entries.filter((row) => row.count > 0).length,
@@ -75,7 +79,18 @@ export function UniverseHero({
         </div>
 
         <div className="store-universe-hero-media">
-          {image ? (
+          {campaign ? (
+            <picture>
+              <source type="image/webp" srcSet={campaign.webp} />
+              <img
+                src={campaign.jpg}
+                alt=""
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          ) : image ? (
             <img src={image} alt="" loading="eager" fetchPriority="high" decoding="async" />
           ) : (
             <div className="store-hero-fallback">

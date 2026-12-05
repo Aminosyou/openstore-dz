@@ -888,6 +888,12 @@ html[dir="rtl"] .dz-h2 {
   background: #f2f2f2;
 }
 
+.dz-world-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .dz-world-media img {
   width: 100%;
   height: 100%;
@@ -1438,6 +1444,12 @@ html[dir="rtl"] .dz-world:hover .dz-world-cta svg {
 .store .store-universe-hero .store-hero-fallback {
   height: 100%;
   min-height: 100%;
+}
+
+.store .store-universe-hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .store .store-universe-hero-media img {

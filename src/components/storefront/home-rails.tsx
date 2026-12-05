@@ -5,15 +5,8 @@ import { useI18n } from "@/lib/i18n-context";
 import { localized } from "@/lib/i18n";
 import { productImage, type CatalogueProduct } from "@/lib/queries";
 import { UNIVERSES, universesOf, type UniverseKey } from "@/lib/universes";
+import { UNIVERSE_CAMPAIGN } from "@/lib/universe-images";
 import { ProductGrid } from "./product-card";
-
-/**
- * Universes whose doorway shows a campaign photograph instead of the first
- * piece's cutout. The file is a 3:4 crop, the card's own ratio.
- */
-const UNIVERSE_IMAGES: Partial<Record<UniverseKey, string>> = {
-  anime: "/campaign/anime-world.jpg",
-};
 
 /**
  * Homepage rails.
@@ -120,13 +113,13 @@ export function UniverseGrid({ products }: { products: CatalogueProduct[] }) {
 
   const members = (key: UniverseKey) =>
     products.filter((product) => universesOf(product).includes(key));
-  const imageFor = (key: UniverseKey) => {
-    const campaign = UNIVERSE_IMAGES[key];
+  const imageFor = (key: UniverseKey): { jpg: string; webp?: string } | null => {
+    const campaign = UNIVERSE_CAMPAIGN[key]?.card;
     if (campaign) return campaign;
     const withImage = members(key)
       .map((product) => productImage(product))
       .find((image): image is string => Boolean(image));
-    return withImage ?? null;
+    return withImage ? { jpg: withImage } : null;
   };
 
   return (
@@ -150,7 +143,10 @@ export function UniverseGrid({ products }: { products: CatalogueProduct[] }) {
             >
               <span className="dz-world-media">
                 {image ? (
-                  <img src={image} alt="" loading="lazy" decoding="async" />
+                  <picture>
+                    {image.webp ? <source type="image/webp" srcSet={image.webp} /> : null}
+                    <img src={image.jpg} alt="" loading="lazy" decoding="async" />
+                  </picture>
                 ) : (
                   <span className="dz-world-ghost" aria-hidden="true">
                     {universe.index}
