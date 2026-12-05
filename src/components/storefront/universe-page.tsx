@@ -12,6 +12,7 @@ import {
   type UniverseKey,
 } from "@/lib/universes";
 import { ErrorState, ProductSkeleton } from "@/components/ui/feedback";
+import { Pagination } from "@/components/ui/pagination";
 import { useUniverseFeed } from "@/lib/universe-feed";
 import { ProductGrid } from "./product-card";
 import { UniverseFacets } from "./universe-facets";
@@ -87,6 +88,7 @@ export function UniversePage({ universe }: { universe: UniverseKey }) {
         </div>
       ) : (
         <PiecesSection
+          key={selection ?? "all"}
           filtered={filtered}
           selectionLabel={selectionLabel}
           hasSelection={Boolean(entry)}
@@ -101,6 +103,14 @@ export function UniversePage({ universe }: { universe: UniverseKey }) {
   );
 }
 
+/**
+ * A universe can hold a few hundred pieces. Rendering all of them at once makes
+ * the first paint heavy and buries the shelves, so the grid is paged and the
+ * control is the same one the catalogue uses. The section is keyed on the
+ * selection by its caller, so picking another shelf starts again at page one.
+ */
+const PIECES_PER_PAGE = 100;
+
 function PiecesSection({
   filtered,
   selectionLabel,
@@ -113,6 +123,10 @@ function PiecesSection({
   onClear: () => void;
 }) {
   const { t } = useI18n();
+  const [page, setPage] = useState(1);
+  const pageCount = Math.max(Math.ceil(filtered.length / PIECES_PER_PAGE), 1);
+  const current = Math.min(page, pageCount);
+  const visible = filtered.slice((current - 1) * PIECES_PER_PAGE, current * PIECES_PER_PAGE);
   return (
     <section
       id="pieces"
@@ -145,7 +159,17 @@ function PiecesSection({
           </button>
         </div>
       ) : (
-        <ProductGrid products={filtered} />
+        <>
+          <ProductGrid products={visible} />
+          <div className="pt-8">
+            <Pagination
+              page={current}
+              pageCount={pageCount}
+              onPageChange={setPage}
+              testId="universe-pagination"
+            />
+          </div>
+        </>
       )}
     </section>
   );

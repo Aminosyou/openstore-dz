@@ -1,12 +1,15 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ErrorState, ProductSkeleton } from "@/components/ui/feedback";
+import { Pagination } from "@/components/ui/pagination";
 import { useI18n } from "@/lib/i18n-context";
 import { useUniverseFeed } from "@/lib/universe-feed";
 import { productImage } from "@/lib/queries";
 import { ANIME_TABS, animeCounts, filterAnime, type AnimeTab } from "@/lib/anime-shop";
 import { universeConfig } from "@/lib/universes";
 import { ProductGrid } from "./product-card";
+
+const ANIME_PER_PAGE = 100;
 
 const TAB_LABEL = {
   all: "anime.tab.all",
@@ -24,12 +27,25 @@ const TAB_LABEL = {
  * navigation.
  */
 export function AnimeShop({ tab }: { tab: AnimeTab }) {
+  // Remounting per tab puts the pager back on page one, without an effect that
+  // would reset state after a first paint the buyer can already see.
+  return <AnimeShopBody key={tab} tab={tab} />;
+}
+
+function AnimeShopBody({ tab }: { tab: AnimeTab }) {
   const { t } = useI18n();
   const feed = useUniverseFeed();
 
   const members = useMemo(() => feed.data ?? [], [feed.data]);
   const products = useMemo(() => filterAnime(members, tab), [members, tab]);
   const counts = useMemo(() => animeCounts(members), [members]);
+
+  // The anime shelf is the biggest universe, so it pages like the catalogue
+  // instead of drawing every piece at once.
+  const [page, setPage] = useState(1);
+  const pageCount = Math.max(Math.ceil(products.length / ANIME_PER_PAGE), 1);
+  const current = Math.min(page, pageCount);
+  const visible = products.slice((current - 1) * ANIME_PER_PAGE, current * ANIME_PER_PAGE);
 
   if (feed.isPending && !feed.data) {
     return (
@@ -94,7 +110,17 @@ export function AnimeShop({ tab }: { tab: AnimeTab }) {
 
         <div className="pb-16">
           {products.length > 0 ? (
-            <ProductGrid products={products} />
+            <>
+              <ProductGrid products={visible} />
+              <div className="pt-8">
+                <Pagination
+                  page={current}
+                  pageCount={pageCount}
+                  onPageChange={setPage}
+                  testId="anime-pagination"
+                />
+              </div>
+            </>
           ) : (
             <div className="anime-empty">
               <h2>{t("anime.empty.title")}</h2>
