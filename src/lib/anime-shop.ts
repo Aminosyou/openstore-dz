@@ -44,12 +44,18 @@ export function parseAnimeTab(value: unknown): AnimeTab {
   return TAB_ALIASES[key] ?? "all";
 }
 
-/** Whether a piece is shown under one shape. A set can also be a hoodie set. */
+/**
+ * Whether a piece is shown under one shape.
+ *
+ * A two-piece set mentions a hoodie or a tee in its name, but someone tapping
+ * Hoodies wants the garment, not the bundle: a set is shelved once, under Sets.
+ */
 export function inShape(types: readonly string[], shape: AnimeShape): boolean {
-  if (shape === "hoodie") return types.includes("hoodie");
-  if (shape === "tee") return types.includes("tee");
   // "Sets" covers ensembles, tracksuits and joggers, plus a two-piece pack.
-  return types.includes("tracksuit") || types.includes("pack");
+  const isSet = types.includes("tracksuit") || types.includes("pack");
+  if (shape === "sets") return isSet;
+  if (shape === "hoodie") return types.includes("hoodie") && !isSet;
+  return types.includes("tee") && !isSet;
 }
 
 /** The Anime universe's members, whatever their shape. */

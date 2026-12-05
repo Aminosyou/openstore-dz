@@ -45,6 +45,15 @@ describe("anime shop tabs", () => {
     expect(filterAnime(all, "tee").map((p) => p.slug)).toEqual(["tee-naruto"]);
   });
 
+  it("shelves a hoodie set under sets, not under hoodies", () => {
+    const bundle = product({
+      slug: "luffy-set",
+      name: "Luffy One Piece Hoodie and Baggy Set",
+    });
+    expect(filterAnime([bundle], "hoodie")).toHaveLength(0);
+    expect(filterAnime([bundle], "sets").map((p) => p.slug)).toEqual(["luffy-set"]);
+  });
+
   it("files ensembles and joggers under sets", () => {
     expect(filterAnime(all, "sets").map((p) => p.slug)).toEqual(["set-naruto", "jogger-naruto"]);
   });
