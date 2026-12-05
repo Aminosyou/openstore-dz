@@ -114,4 +114,11 @@ export const SERIES: Named[] = [
     en: "Black Clover",
     aliases: ["black clover", "بلاك كلوفر"],
   },
+  {
+    key: "berserk",
+    ar: "بيرسيرك",
+    fr: "Berserk",
+    en: "Berserk",
+    aliases: ["berserk", "berserker", "بيرسيرك"],
+  },
 ];
