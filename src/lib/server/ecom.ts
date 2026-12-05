@@ -15,6 +15,8 @@
  * the documented set: nothing is spread in from a caller.
  */
 
+import { WILAYAS } from "../wilayas";
+
 const DEFAULT_BASE_URL = "https://ecom-dz.com/api_v2";
 
 export type EcomConfig = {
@@ -51,7 +53,10 @@ export type EcomLineResult = {
 };
 
 export type EcomStopDesk = {
-  id: string;
+  /** E-com's own numeric office id, the one the shop stores on the order. */
+  id: number;
+  /** The code the carrier wants at creation, e.g. "16B". */
+  code: string;
   name: string;
   address: string;
   commune: string;
@@ -59,6 +64,8 @@ export type EcomStopDesk = {
 };
 
 export type EcomRate = { wilayaId: number; name: string; home: number; stopdesk: number | null };
+
+export type EcomCommune = { id: number; name: string; postal: string | null };
 
 export class EcomError extends Error {
   constructor(
@@ -117,25 +124,37 @@ export function createEcomClient(config: EcomConfig) {
     /** `GET /wilayas` doubles as the credentials check. */
     healthCheck: () => request<unknown>("wilayas"),
     listWilayas: () => request<unknown>("wilayas"),
-    listCommunes: (wilayaId: number) => request<unknown>(`communes?id_wilaya=${wilayaId}`),
-    /** Offices, with `code_stopdesk` (e.g. "16B") as the code E-com expects. */
+    /** Deliverable communes only: `{ id, commune, code_postal, livrable }`. */
+    listCommunes: async (wilayaId: number): Promise<EcomCommune[]> => {
+      const body = await request<unknown>(`communes?id_wilaya=${wilayaId}`);
+      return rowsOf(body)
+        .filter((row) => row.livrable !== false)
+        .map((row) => ({
+          id: Number(row.id ?? 0),
+          name: String(row.commune ?? ""),
+          postal: row.code_postal == null ? null : String(row.code_postal),
+        }))
+        .filter((commune) => commune.name.length > 0);
+    },
+    /** Offices: `{ id, code_stopdesk, nom_bureau, adresse, commune, tel_contact }`. */
     listStopDesks: async (wilayaId: number): Promise<EcomStopDesk[]> => {
       const body = await request<unknown>(`stopdesks?id_wilaya=${wilayaId}`);
       return rowsOf(body).map((row) => ({
-        id: String(row.code_stopdesk ?? row.id ?? ""),
-        name: String(row.libelle ?? row.nom ?? row.name ?? row.code_stopdesk ?? ""),
-        address: String(row.adresse ?? row.address ?? ""),
-        commune: String(row.commune ?? row.libelle_commune ?? ""),
+        id: Number(row.id ?? 0),
+        code: String(row.code_stopdesk ?? ""),
+        name: String(row.nom_bureau ?? row.libelle ?? row.code_stopdesk ?? ""),
+        address: String(row.adresse ?? ""),
+        commune: String(row.commune ?? ""),
         phone: firstPhone(row.tel_contact),
       }));
     },
-    /** `GET /tarifs`: the account's grid, per wilaya. */
+    /** `GET /tarifs`: `{ wilayas: [{ wilaya, domicile, stopdesk, annuler }] }`. */
     getRates: async (): Promise<EcomRate[]> => {
       const body = await request<unknown>("tarifs");
       return rowsOf(body)
         .map((row) => ({
-          wilayaId: Number(row.id_wilaya ?? row.id ?? 0),
-          name: String(row.libelle ?? row.wilaya ?? ""),
+          wilayaId: Number(row.wilaya ?? row.id_wilaya ?? row.id ?? 0),
+          name: String(row.libelle ?? ""),
           home: Number(row.domicile ?? 0),
           stopdesk: row.stopdesk == null ? null : Number(row.stopdesk),
         }))
@@ -147,11 +166,18 @@ export function createEcomClient(config: EcomConfig) {
         method: "POST",
         body: JSON.stringify(parcels),
       });
+      // A rejected line carries `erreur` (with `code: "validation"`), and still
+      // comes back under HTTP 201.
       return rowsOf(body).map((row) => ({
         ok: row.ok === true || row.success === true,
         tracking: row.tracking == null ? undefined : String(row.tracking),
         code: row.code == null ? undefined : String(row.code),
-        message: row.message == null ? undefined : String(row.message),
+        message:
+          row.erreur != null
+            ? String(row.erreur)
+            : row.message == null
+              ? undefined
+              : String(row.message),
       }));
     },
     getParcel: (tracking: string) =>
@@ -160,6 +186,37 @@ export function createEcomClient(config: EcomConfig) {
     cancelParcel: (tracking: string) =>
       request<unknown>(`colis/${encodeURIComponent(tracking)}`, { method: "DELETE" }),
   };
+}
+
+export type EcomClient = ReturnType<typeof createEcomClient>;
+
+/** Whether the shop has E-com credentials configured. */
+export function ecomConfigured(): boolean {
+  return readEcomConfig() !== null;
+}
+
+/**
+ * E-com wants a local mobile (`0XXXXXXXXX`). Buyers type spaces, dashes and
+ * sometimes the international prefix; everything else is dropped.
+ */
+export function ecomPhone(raw: string): string {
+  const digits = String(raw).replace(/[^\d+]/g, "");
+  const international = digits.startsWith("+213")
+    ? `0${digits.slice(4)}`
+    : digits.startsWith("00213")
+      ? `0${digits.slice(5)}`
+      : digits;
+  return international.replace(/^\+/, "0");
+}
+
+/** The E-com wilaya id (1..58) behind the name stored on the order. */
+export function ecomWilayaId(name: string): number | null {
+  const match = WILAYAS.find((wilaya) => wilaya.fr === name || wilaya.ar === name);
+  if (!match) return null;
+  // 59..69 are the wilayas created in 2026; E-com numbers its grid 1..58, and a
+  // wrong id ships the parcel to the wrong place, so the owner sends those by
+  // hand instead of guessing.
+  return match.code >= 1 && match.code <= 58 ? match.code : null;
 }
 
 /** E-com wraps lists under several keys depending on the endpoint. */

@@ -49,6 +49,8 @@ export const enAdmin = {
   "admin.delivery.originHint": "The wilaya you dispatch from.",
   "admin.delivery.carrier": "Carrier",
   "admin.delivery.notConfigured": "Guepex is not configured yet",
+  "admin.delivery.importEcom": "Import E-com rates",
+  "admin.delivery.importEcomDone": "{count} wilaya(s) updated",
   "admin.nav.overview": "Overview",
   "admin.stats.ordersToday": "Orders today",
   "admin.stats.pending": "Awaiting confirmation",

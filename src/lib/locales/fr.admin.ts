@@ -49,6 +49,8 @@ export const frAdmin = {
   "admin.delivery.originHint": "La wilaya depuis laquelle vous expédiez.",
   "admin.delivery.carrier": "Transporteur",
   "admin.delivery.notConfigured": "Guepex n'est pas encore configuré",
+  "admin.delivery.importEcom": "Importer les tarifs E-com",
+  "admin.delivery.importEcomDone": "{count} wilaya(s) mises à jour",
   "admin.nav.overview": "Aperçu",
   "admin.stats.ordersToday": "Commandes du jour",
   "admin.stats.pending": "En attente",

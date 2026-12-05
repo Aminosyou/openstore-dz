@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n-context";
 import type { AdminOrder } from "@/lib/admin";
 import { getSupabase } from "@/lib/supabase/client";
-import { createParcelForOrder, listPickupOffices } from "@/lib/server/guepex-actions";
+import { createParcelForOrder } from "@/lib/server/guepex-actions";
+import { listPickupOffices } from "@/lib/server/carrier-actions";
 import { createEcomParcelForOrder, ecomAvailable } from "@/lib/server/ecom-actions";
 import { Select } from "@/components/ui/form";
 

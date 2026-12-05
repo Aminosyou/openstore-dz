@@ -3,7 +3,7 @@ import { Home, Store } from "lucide-react";
 import { Field, Select } from "@/components/ui/form";
 import { useI18n } from "@/lib/i18n-context";
 import { formatDzd } from "@/lib/format";
-import { listPickupOffices } from "@/lib/server/guepex-actions";
+import { listPickupOffices } from "@/lib/server/carrier-actions";
 import type { DeliveryMethod } from "@/lib/delivery";
 import { cn } from "@/lib/utils";
 

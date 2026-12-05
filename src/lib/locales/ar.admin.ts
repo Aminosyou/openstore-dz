@@ -48,6 +48,8 @@ export const arAdmin = {
   "admin.delivery.originHint": "الولاية التي تُرسل منها الطلبات.",
   "admin.delivery.carrier": "شركة التوصيل",
   "admin.delivery.notConfigured": "لم يتم ربط Guepex بعد",
+  "admin.delivery.importEcom": "استيراد تعريفات E-com",
+  "admin.delivery.importEcomDone": "تم تحديث {count} ولاية",
   "admin.nav.overview": "نظرة عامة",
   "admin.stats.ordersToday": "طلبات اليوم",
   "admin.stats.pending": "بانتظار التأكيد",

@@ -1,14 +1,20 @@
 import "@tanstack/react-start/server-only";
-import { createClient } from "@supabase/supabase-js";
-import { createEcomClient, readEcomConfig, type EcomParcelInput } from "./ecom";
-import { WILAYAS } from "../wilayas";
+import {
+  createEcomClient,
+  ecomPhone,
+  ecomWilayaId,
+  readEcomConfig,
+  type EcomParcelInput,
+} from "./ecom";
+import { resolveCommune, resolveDeskCode } from "./ecom-catalogue";
+import { adminClient, assertAdmin } from "./admin-guard";
 
 /**
- * E-com Delivery work that touches secrets.
+ * Creating an E-com parcel: the only E-com call that spends money.
  *
- * Same rules as `guepex-server.ts`: server-only marker, imported only through a
- * dynamic import inside a `createServerFn` handler, so the API key and the
- * Supabase service-role key never reach the browser bundle.
+ * Server-only, and imported only through a dynamic import inside a
+ * `createServerFn` handler, so the API key and the Supabase service-role key
+ * never reach the browser bundle.
  *
  * The order is read with the service role: the address and the COD amount sent
  * to the carrier are the ones in the database, not values a client supplied.
@@ -17,64 +23,50 @@ import { WILAYAS } from "../wilayas";
 
 export type CreateParcelResult = { ok: true; tracking: string } | { ok: false; error: string };
 
-function adminClient() {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false } });
-}
-
-async function assertAdmin(accessToken: string): Promise<string | null> {
-  const admin = adminClient();
-  if (!admin) return "Server is missing SUPABASE_SERVICE_ROLE_KEY.";
-
-  const { data: userData, error: userError } = await admin.auth.getUser(accessToken);
-  if (userError || !userData.user) return "Not signed in.";
-
-  const { data: role } = await admin
-    .from("admin_users")
-    .select("role")
-    .eq("user_id", userData.user.id)
-    .maybeSingle();
-
-  if (!role) return "This account is not a shop administrator.";
-  return null;
-}
-
-/** Whether the shop has E-com credentials configured. Read by the admin button. */
-export function ecomConfigured(): boolean {
-  return readEcomConfig() !== null;
-}
+type OrderRow = {
+  id: string;
+  customer_name: string;
+  phone: string;
+  commune: string | null;
+  address: string;
+  total: number;
+  note: string | null;
+  order_items: { product_name: string; variant_label: string | null; quantity: number }[] | null;
+};
 
 /**
- * E-com wants a local mobile (`0XXXXXXXXX`). Buyers type spaces, dashes and
- * sometimes the international prefix; everything else is dropped.
+ * The documented `POST /colis` body. E-com refuses unknown fields and caps the
+ * name at 60 characters and the address at 100, so every value is trimmed here.
+ * `code` is set only for a pickup order.
  */
-export function ecomPhone(raw: string): string {
-  const digits = String(raw).replace(/[^\d+]/g, "");
-  const international = digits.startsWith("+213")
-    ? `0${digits.slice(4)}`
-    : digits.startsWith("00213")
-      ? `0${digits.slice(5)}`
-      : digits;
-  return international.replace(/^\+/, "0");
-}
+function buildParcel(
+  order: OrderRow,
+  wilayaId: number,
+  commune: string | null,
+  code: string | null,
+): EcomParcelInput {
+  const items = order.order_items ?? [];
+  const productList = items
+    .map((item) => [item.product_name, item.variant_label].filter(Boolean).join(" "))
+    .join(", ");
+  const units = items.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
 
-/** The E-com wilaya id (1..58) behind the name stored on the order. */
-function ecomWilayaId(name: string): number | null {
-  const match = WILAYAS.find((wilaya) => wilaya.fr === name || wilaya.ar === name);
-  if (!match) return null;
-  // 59..69 are the wilayas created in 2026; E-com numbers its grid 1..58, so a
-  // piece going there is filed under the wilaya it was carved from is not
-  // possible here: the carrier rejects an id it does not know, and guessing
-  // would ship a parcel to the wrong place. The owner picks it by hand instead.
-  return match.code >= 1 && match.code <= 58 ? match.code : null;
-}
-
-/** E-com desk codes look like "16B"; anything else is not an office code. */
-function stopDeskCode(value: string | null): string | null {
-  const code = (value ?? "").trim();
-  return /^\d{1,2}[A-Za-z]?$/.test(code) ? code.toUpperCase() : null;
+  return {
+    nom_complet: String(order.customer_name).trim().slice(0, 60) || "Client",
+    mobile_1: ecomPhone(String(order.phone)),
+    adresse: String(order.address).trim().slice(0, 100) || "Adresse à confirmer",
+    id_wilaya: wilayaId,
+    // The carrier ignores `commune` for a stop desk: it is the one of the office.
+    ...(commune ? { commune } : {}),
+    article: (productList || "Commande DZ WEAR").slice(0, 120),
+    quantite: Math.max(1, units),
+    total: Math.min(150_000, Math.max(0, Number(order.total))),
+    // The order uuid is longer than the 20 characters E-com accepts.
+    id_externe: order.id.slice(0, 8),
+    confirmee: 0,
+    ...(code ? { stopdesk: 1 as const, code_stopdesk: code } : {}),
+    ...(order.note ? { note_fournisseur: String(order.note).slice(0, 255) } : {}),
+  };
 }
 
 /**
@@ -105,7 +97,7 @@ export async function runCreateEcomParcel(input: {
   const { data: order, error } = await admin
     .from("orders")
     .select(
-      "id, customer_name, phone, wilaya, commune, address, total, tracking_number, delivery_method, stopdesk_name, note, order_items ( product_name, variant_label, quantity )",
+      "id, customer_name, phone, wilaya, commune, address, total, tracking_number, delivery_method, stopdesk_id, stopdesk_name, note, order_items ( product_name, variant_label, quantity )",
     )
     .eq("id", input.orderId)
     .maybeSingle();
@@ -119,49 +111,56 @@ export async function runCreateEcomParcel(input: {
   if (!wilayaId) {
     return {
       ok: false,
-      error: `E-com does not deliver to "${order.wilaya}" from this shop. Send it with another carrier.`,
+      error: `E-com does not deliver to "${order.wilaya}". Send this one with another carrier.`,
     };
   }
 
+  const client = createEcomClient(config);
   const pickup = order.delivery_method === "stopdesk";
-  const code = pickup ? stopDeskCode(order.stopdesk_name) : null;
-  if (pickup && !code) {
-    return {
-      ok: false,
-      error:
-        "This pickup order has no E-com office code. Choose the office in the E-com dashboard, or send it as home delivery.",
-    };
-  }
-
-  const items = (order.order_items ?? []) as {
-    product_name: string;
-    variant_label: string | null;
-    quantity: number;
-  }[];
-  const productList = items
-    .map((item) => [item.product_name, item.variant_label].filter(Boolean).join(" "))
-    .join(", ");
-  const units = items.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
-
-  const parcel: EcomParcelInput = {
-    nom_complet: String(order.customer_name).trim().slice(0, 60) || "Client",
-    mobile_1: ecomPhone(String(order.phone)),
-    adresse: String(order.address).trim().slice(0, 100) || "Adresse à confirmer",
-    id_wilaya: wilayaId,
-    // The carrier ignores `commune` for a stop desk: it is the one of the office.
-    ...(pickup ? {} : { commune: String(order.commune ?? "").trim() || undefined }),
-    article: (productList || "Commande DZ WEAR").slice(0, 120),
-    quantite: Math.max(1, units),
-    total: Math.min(150_000, Math.max(0, Number(order.total))),
-    // The order uuid is longer than the 20 characters E-com accepts.
-    id_externe: order.id.slice(0, 8),
-    confirmee: 0,
-    ...(pickup && code ? { stopdesk: 1 as const, code_stopdesk: code } : {}),
-    ...(order.note ? { note_fournisseur: String(order.note).slice(0, 255) } : {}),
-  };
 
   try {
-    const client = createEcomClient(config);
+    let code: string | null = null;
+    if (pickup) {
+      code = await resolveDeskCode(
+        client,
+        wilayaId,
+        order.stopdesk_id == null ? null : Number(order.stopdesk_id),
+        order.stopdesk_name == null ? null : String(order.stopdesk_name),
+      );
+      if (!code) {
+        return {
+          ok: false,
+          error:
+            "This pickup order has no E-com office. Choose the office on the order, then send it again.",
+        };
+      }
+    }
+
+    // Home delivery needs a commune the carrier knows; the checkout suggests
+    // from a public dataset and the buyer may type any spelling.
+    let commune: string | null = null;
+    if (!pickup) {
+      const raw = String(order.commune ?? "").trim();
+      if (!raw) {
+        return {
+          ok: false,
+          error: "This order has no commune. E-com needs one for home delivery.",
+        };
+      }
+      const match = await resolveCommune(client, wilayaId, raw);
+      commune = match.commune;
+      if (!commune) {
+        const closest =
+          match.suggestions.length > 0 ? ` Closest: ${match.suggestions.join(", ")}.` : "";
+        return {
+          ok: false,
+          error: `E-com has no commune "${raw}" in ${order.wilaya}.${closest} Fix the commune on the order, then send it again.`,
+        };
+      }
+    }
+
+    const parcel = buildParcel(order as OrderRow, wilayaId, commune, code);
+
     const [result] = await client.createParcels([parcel]);
 
     if (!result?.ok || !result.tracking) {
