@@ -21,4 +21,16 @@ export const UNIVERSE_CAMPAIGN: Partial<
     hero: { jpg: "/campaign/algeria-section.jpg", webp: "/campaign/algeria-section.webp" },
     card: { jpg: "/campaign/algeria-world.jpg", webp: "/campaign/algeria-world.webp" },
   },
+  streetwear: {
+    hero: { jpg: "/campaign/streetwear-section.jpg", webp: "/campaign/streetwear-section.webp" },
+    card: { jpg: "/campaign/streetwear-world.jpg", webp: "/campaign/streetwear-world.webp" },
+  },
+  football: {
+    hero: { jpg: "/campaign/football-section.jpg", webp: "/campaign/football-section.webp" },
+    card: { jpg: "/campaign/football-world.jpg", webp: "/campaign/football-world.webp" },
+  },
+  fitness: {
+    hero: { jpg: "/campaign/fitness-section.jpg", webp: "/campaign/fitness-section.webp" },
+    card: { jpg: "/campaign/fitness-world.jpg", webp: "/campaign/fitness-world.webp" },
+  },
 };
