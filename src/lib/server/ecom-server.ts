@@ -7,7 +7,7 @@ import {
   type EcomParcelInput,
 } from "./ecom";
 import { resolveCommune, resolveDeskCode } from "./ecom-catalogue";
-import { adminClient, assertAdmin } from "./admin-guard";
+import { assertAdmin, orderClient } from "./admin-guard";
 
 /**
  * Creating an E-com parcel: the only E-com call that spends money.
@@ -91,10 +91,10 @@ export async function runCreateEcomParcel(input: {
     };
   }
 
-  const admin = adminClient();
-  if (!admin) return { ok: false, error: "Server is missing SUPABASE_SERVICE_ROLE_KEY." };
+  const db = orderClient(input.accessToken);
+  if (!db) return { ok: false, error: "Server is missing the Supabase URL or keys." };
 
-  const { data: order, error } = await admin
+  const { data: order, error } = await db
     .from("orders")
     .select(
       "id, customer_name, phone, wilaya, commune, address, total, tracking_number, delivery_method, stopdesk_id, stopdesk_name, note, order_items ( product_name, variant_label, quantity )",
@@ -170,7 +170,7 @@ export async function runCreateEcomParcel(input: {
       };
     }
 
-    const { error: saveError } = await admin
+    const { error: saveError } = await db
       .from("orders")
       .update({
         tracking_number: result.tracking,

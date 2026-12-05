@@ -6,7 +6,7 @@ import {
   type EcomClient,
   type EcomStopDesk,
 } from "./ecom";
-import { adminClient, assertAdmin } from "./admin-guard";
+import { assertAdmin, serviceClient } from "./admin-guard";
 import { WILAYAS } from "../wilayas";
 
 /**
@@ -160,8 +160,12 @@ export async function runImportEcomRates(accessToken: string): Promise<RateImpor
   const config = readEcomConfig();
   if (!config) throw new Error("E-com Delivery is not configured.");
 
-  const admin = adminClient();
-  if (!admin) throw new Error("Server is missing SUPABASE_SERVICE_ROLE_KEY.");
+  const admin = serviceClient();
+  if (!admin) {
+    throw new Error(
+      "Importing the carrier rates needs SUPABASE_SERVICE_ROLE_KEY on this deployment.",
+    );
+  }
 
   const rates = await createEcomClient(config).getRates();
   const { data: existing, error } = await admin.from("delivery_zones").select("wilaya, eta_days");
