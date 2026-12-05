@@ -8,6 +8,14 @@ import { UNIVERSES, universesOf, type UniverseKey } from "@/lib/universes";
 import { ProductGrid } from "./product-card";
 
 /**
+ * Universes whose doorway shows a campaign photograph instead of the first
+ * piece's cutout. The file is a 3:4 crop, the card's own ratio.
+ */
+const UNIVERSE_IMAGES: Partial<Record<UniverseKey, string>> = {
+  anime: "/campaign/anime-world.jpg",
+};
+
+/**
  * Homepage rails.
  *
  * One shelf is a doorway, not a listing: a heading, a line of context and one
@@ -106,13 +114,15 @@ export function CollectionGrid({ collections }: { collections: CollectionItem[] 
   );
 }
 
-/** The five universes, each using the first piece the catalogue can answer. */
+/** The five universes: a campaign shot where one exists, else a piece. */
 export function UniverseGrid({ products }: { products: CatalogueProduct[] }) {
   const { t } = useI18n();
 
   const members = (key: UniverseKey) =>
     products.filter((product) => universesOf(product).includes(key));
   const imageFor = (key: UniverseKey) => {
+    const campaign = UNIVERSE_IMAGES[key];
+    if (campaign) return campaign;
     const withImage = members(key)
       .map((product) => productImage(product))
       .find((image): image is string => Boolean(image));
