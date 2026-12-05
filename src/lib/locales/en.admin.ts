@@ -72,6 +72,7 @@ export const enAdmin = {
   "admin.dashboard.title": "Dashboard",
   "admin.orders.itemCount": "{count} item(s)",
   "admin.orders.sendParcel": "Send via Guepex",
+  "admin.orders.sendParcelEcom": "Send via E-com Delivery",
   "admin.orders.refusePlaceholder": "Did not answer the phone",
   "admin.products.details": "Product information",
   "admin.products.nameFr": "Name in French",

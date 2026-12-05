@@ -71,6 +71,7 @@ export const arAdmin = {
   "admin.dashboard.title": "لوحة التحكم",
   "admin.orders.itemCount": "{count} قطعة",
   "admin.orders.sendParcel": "أرسل عبر Guepex",
+  "admin.orders.sendParcelEcom": "أرسل عبر E-com Delivery",
   "admin.orders.refusePlaceholder": "لم يجب على الهاتف",
   "admin.products.details": "معلومات المنتج",
   "admin.products.nameFr": "الاسم بالفرنسية",

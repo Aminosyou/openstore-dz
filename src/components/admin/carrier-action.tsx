@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n-context";
 import type { AdminOrder } from "@/lib/admin";
 import { getSupabase } from "@/lib/supabase/client";
 import { createParcelForOrder, listPickupOffices } from "@/lib/server/guepex-actions";
+import { createEcomParcelForOrder, ecomAvailable } from "@/lib/server/ecom-actions";
 import { Select } from "@/components/ui/form";
 
 /**
@@ -19,12 +20,23 @@ export function CarrierAction({ order }: { order: AdminOrder }) {
   const { t } = useI18n();
   const queryClient = useQueryClient();
 
+  // E-com Delivery takes over as soon as its two env vars are set; Guepex stays
+  // the fallback so a shop that never connected E-com keeps working.
+  const ecom = useQuery({
+    queryKey: ["ecom_available"] as const,
+    queryFn: () => ecomAvailable(),
+    staleTime: 3_600_000,
+  });
+
   const mutation = useMutation({
     mutationFn: async () => {
       const { data } = await getSupabase().auth.getSession();
       const accessToken = data.session?.access_token;
       if (!accessToken) throw new Error("Not signed in.");
-      const result = await createParcelForOrder({ data: { orderId: order.id, accessToken } });
+      const input = { orderId: order.id, accessToken };
+      const result = ecom.data
+        ? await createEcomParcelForOrder({ data: input })
+        : await createParcelForOrder({ data: input });
       if (!result.ok) throw new Error(result.error);
       return result.tracking;
     },
@@ -43,11 +55,15 @@ export function CarrierAction({ order }: { order: AdminOrder }) {
         variant="berry"
         size="sm"
         className="self-start"
-        disabled={mutation.isPending}
+        disabled={mutation.isPending || ecom.isPending}
         onClick={() => mutation.mutate()}
       >
         <PackageCheck size={15} aria-hidden="true" />
-        {mutation.isPending ? t("common.loading") : t("admin.orders.sendParcel")}
+        {mutation.isPending
+          ? t("common.loading")
+          : ecom.data
+            ? t("admin.orders.sendParcelEcom")
+            : t("admin.orders.sendParcel")}
       </Button>
       {mutation.isError && (
         <p className="text-xs text-error" role="alert">
