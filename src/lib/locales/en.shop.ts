@@ -8,13 +8,13 @@ export const enShop = {
   "nav.fitness": "Fitness",
   "nav.menu": "Menu",
   "home.campaign.alt":
-    "Four hoodie silhouettes, one per universe: Anime, Football, Algeria Design and Streetwear.",
+    "Three silhouettes on an Algerian rooftop at sunset: grey streetwear hoodie, anime hoodie and Casbah design tee.",
   "home.campaign.world1": "USMA · Black streetwear",
   "home.campaign.world2": "Burgundy · Essential",
   "home.campaign.world3": "Anime · Roronoa Zoro",
   "home.campaign.world4": "Algeria · Casbah design",
   "home.campaign.disclaimer":
-    "DZ WEAR campaign image: an art direction for the four universes, not a guaranteed representation of pieces in stock.",
+    "DZ WEAR campaign image: an art direction, not a guaranteed representation of pieces in stock.",
   "home.hero.fallback": "The next collection is in the studio. Browse what is available now.",
   "home.universes.eyebrow": "Five universes. One style.",
   "home.universes.title": "Choose your universe",
