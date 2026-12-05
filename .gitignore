@@ -73,4 +73,4 @@ scripts/catalogue/manifest.json
 .image-drafts/
 
 # local Vercel token, never committed
-.vercel-token
+.vercel-token*
