@@ -71,3 +71,6 @@ scripts/catalogue/manifest.json
 
 # Draft product images awaiting approval
 .image-drafts/
+
+# local Vercel token, never committed
+.vercel-token
