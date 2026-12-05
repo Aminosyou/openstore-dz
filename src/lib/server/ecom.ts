@@ -91,10 +91,12 @@ export function readEcomConfig(): EcomConfig | null {
 }
 
 export function createEcomClient(config: EcomConfig) {
-  const baseUrl = config.baseUrl ?? DEFAULT_BASE_URL;
+  // `/api_v2` with or without a trailing slash has to give the same URL: IIS
+  // answers 406 for `/api_v2wilayas`, which is what a naive join produces.
+  const baseUrl = (config.baseUrl ?? DEFAULT_BASE_URL).replace(/\/+$/, "");
 
   async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-    const url = path.startsWith("http") ? path : `${baseUrl}${path}`;
+    const url = path.startsWith("http") ? path : `${baseUrl}/${path.replace(/^\/+/, "")}`;
     const res = await fetch(url, {
       ...init,
       headers: {
