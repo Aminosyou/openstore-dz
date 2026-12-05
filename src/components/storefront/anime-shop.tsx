@@ -4,7 +4,6 @@ import { ErrorState, ProductSkeleton } from "@/components/ui/feedback";
 import { Pagination } from "@/components/ui/pagination";
 import { useI18n } from "@/lib/i18n-context";
 import { useUniverseFeed } from "@/lib/universe-feed";
-import { productImage } from "@/lib/queries";
 import { ANIME_TABS, animeCounts, filterAnime, type AnimeTab } from "@/lib/anime-shop";
 import { universeConfig } from "@/lib/universes";
 import { ProductGrid } from "./product-card";
@@ -69,9 +68,10 @@ function AnimeShopBody({ tab }: { tab: AnimeTab }) {
     );
   }
 
-  // The first piece with a photograph heads the page. It is the shop's own
-  // image, used as the universe's opening frame, not a campaign shot.
-  const heroImage = members.map((product) => productImage(product)).find(Boolean) ?? null;
+  // The universe's opening frame is a campaign photograph. It is cropped for
+  // the panel, so the media is styled as a photograph rather than as a product
+  // cutout on white (see `.is-campaign` in storefront-v2.css).
+  const heroImage = "/campaign/anime-section.jpg";
 
   return (
     <div
@@ -85,8 +85,11 @@ function AnimeShopBody({ tab }: { tab: AnimeTab }) {
           <p className="dz-anime-lede">{t("anime.shop.intro")}</p>
         </div>
         {heroImage && (
-          <div className="dz-anime-hero-media">
-            <img src={heroImage} alt="" loading="eager" decoding="async" />
+          <div className="dz-anime-hero-media is-campaign">
+            <picture>
+              <source type="image/webp" srcSet="/campaign/anime-section.webp" />
+              <img src={heroImage} alt="" loading="eager" decoding="async" />
+            </picture>
           </div>
         )}
       </section>
