@@ -3,6 +3,7 @@ import { Outlet, createRootRouteWithContext, Scripts, HeadContent } from "@tanst
 import type { QueryClient } from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { AlertTriangle } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 
 import "@fontsource-variable/cairo";
 import "@fontsource-variable/geist";
@@ -115,6 +116,7 @@ function RootComponent() {
               customAriaLabel={translate(locale, "a11y.notifications")}
             />
             <ServiceWorkerRegistrar />
+            <Analytics />
           </CartProvider>
         </AuthProvider>
       </I18nProvider>
