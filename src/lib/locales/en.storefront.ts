@@ -154,7 +154,7 @@ export const enStorefront = {
   "reviews.write": "Write a review",
   "reviews.yourName": "Your name",
   "reviews.rating": "Rating",
-  "reviews.comment": "Your review",
+  "reviews.comment": "Your review of the product (fabric, fit, quality)",
   "reviews.submit": "Submit review",
   "reviews.thanks": "Thank you",
   "reviews.thanksBody": "Your review appears once the shop approves it.",

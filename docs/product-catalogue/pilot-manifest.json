@@ -1,0 +1,579 @@
+{
+  "manifest_version": 3,
+  "generated": "2026-12-03",
+  "phase": "pilot",
+  "scope": "One real product per universe, up to four authentic views.",
+  "policy": {
+    "ai_generated_images": "forbidden — any candidate showing AI-generated models or renders was rejected",
+    "invented_mockups": "forbidden",
+    "competitor_photos_without_permission": "forbidden",
+    "access_restriction_bypass": "forbidden",
+    "invented_views": "forbidden — only the views the shop actually publishes",
+    "garment_alteration": "forbidden — no retouch of the garment, its colour or its design",
+    "rights_clearance": "handled by the DZ WEAR owner from 2026-12-03",
+    "storefront_integration": "catalogue assets written; production publication blocked until the owner's explicit approval"
+  },
+  "asset_contract": {
+    "root": "public/products/<universe>/product-0N/",
+    "files": [
+      "front.webp",
+      "back.webp",
+      "detail.webp",
+      "angle.webp",
+      "side.webp (when it exists)",
+      "campaign.webp (when the shop publishes a campaign shot)"
+    ],
+    "rule": "A file may only be written there once its rights status is recorded as owner-authorised."
+  },
+  "universes": [
+    {
+      "key": "anime",
+      "label": "Anime"
+    },
+    {
+      "key": "streetwear",
+      "label": "Streetwear"
+    },
+    {
+      "key": "football",
+      "label": "Football"
+    },
+    {
+      "key": "algeria-design",
+      "label": "Algeria Design"
+    },
+    {
+      "key": "fitness",
+      "label": "Fitness"
+    }
+  ],
+  "products": [
+    {
+      "id": "ascolour-5151-made-hood",
+      "universe": "streetwear",
+      "name": "Made Hood",
+      "brand": "AS Colour",
+      "model_code": "5151",
+      "category": "Mens / Sweatshirts",
+      "observed_price": {
+        "amount": 60.0,
+        "currency": "USD"
+      },
+      "listing_url": "https://ascolour.com/made-hood-5151/",
+      "exists": true,
+      "exists_verified_on": "2026-12-03",
+      "exists_evidence": "HTTP 200 product page, title, price and gallery labels read on the page",
+      "description": "Relaxed-fit heavyweight hood with dropped shoulders, 14.7 oz / 100% cotton, drawcord hood, preshrunk (shop page text, captured 2026-12-03).",
+      "views": [
+        {
+          "view": "front",
+          "source_file": "made_hood_front.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19363/5151_MADE_HOOD_FRONT__21638.1738888512.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "JPEG",
+          "bytes": 155689,
+          "sha256": "d3f0e3495cd4570e3a99ed78e0e7c22708d5bd3927a8ffee06fa15d8d0373ae9",
+          "asset_path": "public/products/streetwear/product-01/front.webp",
+          "asset_bytes": 32704,
+          "asset_sha256": "e0cc29fd6562fd02ec838f5246b0d851dd96e18a6a035e4a21a63a4ffa6972ec",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/streetwear/front.webp"
+        },
+        {
+          "view": "back",
+          "source_file": "made_hood_back.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19366/5151_MADE_HOOD_BACK__42144.1739328203.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 72480,
+          "sha256": "e5fc9514c92fd66ecc31878260d0b744a44fb5fe5c3d159f972782609c4fe6d3",
+          "asset_path": "public/products/streetwear/product-01/back.webp",
+          "asset_bytes": 31934,
+          "asset_sha256": "6a9aeb342b6eb49cb928cb5bb4ce5b9005a60f7788e4c0c344803166fd2be95c",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/streetwear/back.webp"
+        },
+        {
+          "view": "angle",
+          "source_file": "made_hood_turn.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19364/5151_MADE_HOOD_TURN__41497.1739328203.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 71182,
+          "sha256": "66acf22375b404e6b25e19791450da3382cbce25886252c10d1ff24969affd84",
+          "asset_path": "public/products/streetwear/product-01/angle.webp",
+          "asset_bytes": 31264,
+          "asset_sha256": "6992829065b304766b7cee2e7ee410c49a246b8c84071236a868e46b9ba07e15",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/streetwear/angle.webp"
+        },
+        {
+          "view": "side",
+          "source_file": "made_hood_side.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19365/5151_MADE_HOOD_SIDE__98611.1739328203.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 58078,
+          "sha256": "4c5389b84a086d1248babfa211e42799c5b97083c2f2484b07b4b37a421efcab",
+          "asset_path": "public/products/streetwear/product-01/side.webp",
+          "asset_bytes": 28882,
+          "asset_sha256": "d46d04f53b2fd6a94e4a37d787233deb381ee6a929f2891190ab7f618ef5cdf9",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/streetwear/side.webp"
+        }
+      ],
+      "extra_views_on_page": [
+        {
+          "view": "colourways",
+          "source_file": "fabric_detail6.jpg",
+          "note": "flat lay of the four colourways; not a close-up detail"
+        },
+        {
+          "view": "front_variant",
+          "source_file": "made_hood_loose.jpg",
+          "note": "second front shot, hands in pocket"
+        }
+      ],
+      "licence": {
+        "status": "OWNER-AUTHORISED — RIGHTS CLEARANCE HANDLED BY THE DZ WEAR OWNER",
+        "granted_by_supplier": false,
+        "cleared_by_owner": true,
+        "authorised_by": "DZ WEAR owner, 2026-12-03 (declared in writing in the working session)",
+        "written_permission_on_file": false,
+        "basis": "AS Colour itself grants nothing: its assets page defers to a Brand Guideline that is not publicly readable, and its Terms & Conditions state that the agreement transfers no intellectual property. The owner has nonetheless declared that they personally take charge of the authorisations and the rights clearance for these images. Supplier permission is therefore not on file; the owner has declared that they personally take charge of the authorisations and of the rights clearance before any publication, and that the catalogue preparation may proceed on that basis.",
+        "evidence_refs": [
+          "A5-owner-authorisation",
+          "A6-supplier-terms-review"
+        ],
+        "conditions": "No production publication until the owner's explicit approval; no alteration of the garment, its colour or its design."
+      },
+      "publishable": true,
+      "production_publication": "awaiting explicit owner approval"
+    },
+    {
+      "id": "ascolour-5001a-staple-active-tee",
+      "universe": "fitness",
+      "name": "Staple Active Tee",
+      "brand": "AS Colour",
+      "model_code": "5001A",
+      "category": "Mens / Activewear",
+      "observed_price": {
+        "amount": 34.0,
+        "currency": "USD"
+      },
+      "listing_url": "https://ascolour.com/mens-staple-active-tee-5001a/",
+      "exists": true,
+      "exists_verified_on": "2026-12-03",
+      "exists_evidence": "HTTP 200 product page, title, price and gallery labels read on the page",
+      "description": "Lightweight performance tee, 5.3 oz / 100% recycled polyester, neck ribbing, breathable (shop page text, captured 2026-12-03).",
+      "views": [
+        {
+          "view": "front",
+          "source_file": "staple_active_tee_front.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14600/5001A_STAPLE_ACTIVE_TEE_FRONT__55268.1713216242.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "JPEG",
+          "bytes": 379984,
+          "sha256": "7ebe2cd6f04e8d315738a3235dfeafe8a7c22a8eb8010346fdf44db82ae72c8a",
+          "asset_path": "public/products/fitness/product-01/front.webp",
+          "asset_bytes": 194212,
+          "asset_sha256": "6ed22e27e3c41c257d48c973ee67dead61be42f92fec651d129ee7629d2dd4cb",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/fitness/front.webp"
+        },
+        {
+          "view": "back",
+          "source_file": "staple_active_tee_back.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14605/5001A_STAPLE_ACTIVE_TEE_BACK__64798.1713216243.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 296002,
+          "sha256": "a0b9727b6f5fd992c1d92e783d7942102a5a4e082da368651fd46773ecf7a571",
+          "asset_path": "public/products/fitness/product-01/back.webp",
+          "asset_bytes": 206920,
+          "asset_sha256": "717e6c7fcca9ffa00e1ad89af98ea9e59b90aacdca5e5532e207abe48d47a441",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/fitness/back.webp"
+        },
+        {
+          "view": "angle",
+          "source_file": "staple_active_tee_turn.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14603/5001A_STAPLE_ACTIVE_TEE_TURN__86544.1713216243.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 234988,
+          "sha256": "4f979d4f861575115e61a49aa2e6e87f9b75d943dd6d02ea47c902cde3ce07a6",
+          "asset_path": "public/products/fitness/product-01/angle.webp",
+          "asset_bytes": 163538,
+          "asset_sha256": "5839f9e95f76521c39fdf2b5985eee08bdfcefe5cd855c296a78abe34bb6b2c9",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/fitness/angle.webp"
+        },
+        {
+          "view": "side",
+          "source_file": "staple_active_tee_side.jpg",
+          "source_url": "https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14602/5001A_STAPLE_ACTIVE_TEE_SIDE__79189.1713216243.jpg?c=1",
+          "width": 1500,
+          "height": 1500,
+          "container_format": "WEBP",
+          "bytes": 151998,
+          "sha256": "9310ca901ddfa2e575e3e7416937ee150615a12a484332acb8517a4e178da019",
+          "asset_path": "public/products/fitness/product-01/side.webp",
+          "asset_bytes": 102002,
+          "asset_sha256": "a092ba43f553da3a08a61ddcc5455e4bd2fa26499b5629145a793c9450232f1b",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/fitness/side.webp"
+        }
+      ],
+      "extra_views_on_page": [
+        {
+          "view": "front_variant",
+          "source_file": "staple_active_tee_loose.jpg",
+          "note": "second front shot, hand in pocket"
+        }
+      ],
+      "licence": {
+        "status": "OWNER-AUTHORISED — RIGHTS CLEARANCE HANDLED BY THE DZ WEAR OWNER",
+        "granted_by_supplier": false,
+        "cleared_by_owner": true,
+        "authorised_by": "DZ WEAR owner, 2026-12-03 (declared in writing in the working session)",
+        "written_permission_on_file": false,
+        "basis": "AS Colour itself grants nothing: its assets page defers to a Brand Guideline that is not publicly readable, and its Terms & Conditions state that the agreement transfers no intellectual property. The owner has nonetheless declared that they personally take charge of the authorisations and the rights clearance for these images. Supplier permission is therefore not on file; the owner has declared that they personally take charge of the authorisations and of the rights clearance before any publication, and that the catalogue preparation may proceed on that basis.",
+        "evidence_refs": [
+          "A5-owner-authorisation",
+          "A6-supplier-terms-review"
+        ],
+        "conditions": "No production publication until the owner's explicit approval; no alteration of the garment, its colour or its design."
+      },
+      "publishable": true,
+      "production_publication": "awaiting explicit owner approval"
+    },
+    {
+      "id": "hypland-demon-slayer-checkered-gradient-hoodie-green",
+      "universe": "anime",
+      "name": "Demon Slayer Checkered Gradient Hoodie (Green)",
+      "brand": "Hypland",
+      "model_code": null,
+      "category": "Unisex / Hoodies",
+      "observed_price": {
+        "amount": 90.0,
+        "currency": "USD"
+      },
+      "listing_url": "https://hypland.com/products/demon-slayer-checkered-gradient-hoodie-green",
+      "exists": true,
+      "exists_verified_on": "2026-12-03",
+      "exists_evidence": "HTTP 200 product page, title, price and gallery labels read on the page",
+      "description": "Demon Slayer x Hypland zip hoodie in green. Black and green checkered gradient print across the hem, pocket and sleeves, embroidered Demon Slayer and Hypland chest marks, a large black Japanese kanji graphic across the back, silver-tone zip with pull tab (shop gallery, captured 2026-12-03).",
+      "views": [
+        {
+          "view": "front",
+          "source_file": "img-01.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/1330/6165/files/C21624EA-E45F-4A59-BFAE-6F53BA79C721.jpg?v=1776513337",
+          "width": 4446,
+          "height": 4446,
+          "container_format": "JPEG",
+          "bytes": 1360069,
+          "sha256": "0cd4f401cce5529ffe23315d259f43c0d1818bba313f9cc188b189b1c6b9ebe6",
+          "asset_path": "public/products/anime/product-01/front.webp",
+          "asset_bytes": 779708,
+          "asset_sha256": "cf1b66c5d03a19a53a18f636e6669cf883acc414211a6bf458704fff0d631a10",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/anime/front.webp"
+        },
+        {
+          "view": "back",
+          "source_file": "img-02.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/1330/6165/files/C20F82CC-F677-4B72-81E0-E78EA436703E.jpg?v=1776513337",
+          "width": 4446,
+          "height": 4446,
+          "container_format": "JPEG",
+          "bytes": 1261634,
+          "sha256": "f3b0c8c96bf0702b7a727141155c04b250bf87689342524cd3c1065455606c3f",
+          "asset_path": "public/products/anime/product-01/back.webp",
+          "asset_bytes": 679878,
+          "asset_sha256": "1a8864ff84f066999f35d581d46baa3beb7f3d57c3db7fb4da0b9fb0c8ba291e",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/anime/back.webp"
+        }
+      ],
+      "extra_views_on_page": [
+        {
+          "view": "campaign",
+          "source_file": "img-03.jpg",
+          "note": "studio campaign of the three colourways; the green hoodie is worn by the model on the left, the two pink hoodies in front are a different colourway — kept out of the assets for that reason"
+        }
+      ],
+      "licence": {
+        "status": "OWNER-AUTHORISED — RIGHTS CLEARANCE HANDLED BY THE DZ WEAR OWNER",
+        "granted_by_supplier": false,
+        "cleared_by_owner": true,
+        "authorised_by": "DZ WEAR owner, 2026-12-03 (declared in writing in the working session)",
+        "written_permission_on_file": false,
+        "basis": "Hypland publishes no reusable image licence on its shop; the studio flats and the campaign photograph are its own material. Supplier permission is therefore not on file; the owner has declared that they personally take charge of the authorisations and of the rights clearance before any publication, and that the catalogue preparation may proceed on that basis.",
+        "evidence_refs": [
+          "A5-owner-authorisation",
+          "A6-supplier-terms-review"
+        ],
+        "conditions": "No production publication until the owner's explicit approval; no alteration of the garment, its colour or its design."
+      },
+      "publishable": true,
+      "production_publication": "awaiting explicit owner approval",
+      "observed_price_local": {
+        "amount": 12700.0,
+        "currency": "DZD"
+      },
+      "price_note": "Shopify Markets serves this price to Algeria in DZD; the same page read with a US country context shows $90.00 USD."
+    },
+    {
+      "id": "nike-chivas-mens-stadium-se-2026-27-jersey",
+      "universe": "football",
+      "name": "Chivas de Guadalajara Men's Stadium SE 2026/27 Jersey",
+      "brand": "Nike",
+      "model_code": "Stadium SE 2026/27",
+      "category": "Mens / Football jerseys",
+      "observed_price": {
+        "amount": 99.99,
+        "currency": "USD"
+      },
+      "listing_url": "https://www.aztecasoccer.com/products/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white",
+      "exists": true,
+      "exists_verified_on": "2026-12-03",
+      "exists_evidence": "HTTP 200 product page, title, price and gallery labels read on the page",
+      "description": "Nike Stadium replica of the Chivas de Guadalajara 2026/27 jersey: green body, white and red ribbed collar and cuffs, red shoulder piping, embroidered Nike swoosh and Club Deportivo Guadalajara crest, woven jock tag at the hem (product page and gallery, captured 2026-12-03).",
+      "views": [
+        {
+          "view": "front",
+          "source_file": "img-01.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-front.jpg?v=1796244177",
+          "width": 2000,
+          "height": 2000,
+          "container_format": "JPEG",
+          "bytes": 295524,
+          "sha256": "d431e80b927bc99bfe5c8e0beae0a566c3ddab65618fad0180e676078fdb681e",
+          "asset_path": "public/products/football/product-01/front.webp",
+          "asset_bytes": 159560,
+          "asset_sha256": "8783ea49012d20b6d2893f931c2b582d6f7ff5ba9c24cf3336418ed170150b6b",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/football/front.webp"
+        },
+        {
+          "view": "back",
+          "source_file": "img-02.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-back.jpg?v=1796244177",
+          "width": 2000,
+          "height": 2000,
+          "container_format": "JPEG",
+          "bytes": 290820,
+          "sha256": "c3c843aa201061e8e6c5f882169ced428264d229240c9a7f40ba34d9c1de0d7a",
+          "asset_path": "public/products/football/product-01/back.webp",
+          "asset_bytes": 153852,
+          "asset_sha256": "e6c47af1446b449ff84c0a77c01198c29c4bfe9dc70e84dc29b93394f6306c1b",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/football/back.webp"
+        },
+        {
+          "view": "detail",
+          "source_file": "img-03.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-crest.jpg?v=1796244177",
+          "width": 2000,
+          "height": 2000,
+          "container_format": "JPEG",
+          "bytes": 893944,
+          "sha256": "805be242a7415340adb716f7dde7f7665029f4bc1f6ce9a4d1bb8194c303608c",
+          "asset_path": "public/products/football/product-01/detail.webp",
+          "asset_bytes": 648148,
+          "asset_sha256": "18f137c965ff9af4955237f3a0c69fc4fca228a5ebb881b3ebf3b21a232ec503",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/football/detail.webp"
+        },
+        {
+          "view": "angle",
+          "source_file": "img-04.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-model.jpg?v=1796244178",
+          "width": 2000,
+          "height": 2000,
+          "container_format": "JPEG",
+          "bytes": 493255,
+          "sha256": "579b22b65a51f2ff266c00bed8f8054c1671dfbd0b374f9ee3e3c2ed107f19f8",
+          "asset_path": "public/products/football/product-01/angle.webp",
+          "asset_bytes": 413902,
+          "asset_sha256": "57a6db70d0696e00cfa7c0959b7c01f73c664753340e47f4e5344009fa9dea51",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/football/angle.webp"
+        }
+      ],
+      "extra_views_on_page": [],
+      "licence": {
+        "status": "OWNER-AUTHORISED — RIGHTS CLEARANCE HANDLED BY THE DZ WEAR OWNER",
+        "granted_by_supplier": false,
+        "cleared_by_owner": true,
+        "authorised_by": "DZ WEAR owner, 2026-12-03 (declared in writing in the working session)",
+        "written_permission_on_file": false,
+        "basis": "These are Nike's official product photographs, published by the retailer Azteca Soccer. Neither Nike nor the retailer offers a reuse licence on the page. Supplier permission is therefore not on file; the owner has declared that they personally take charge of the authorisations and of the rights clearance before any publication, and that the catalogue preparation may proceed on that basis.",
+        "evidence_refs": [
+          "A5-owner-authorisation",
+          "A6-supplier-terms-review"
+        ],
+        "conditions": "No production publication until the owner's explicit approval; no alteration of the garment, its colour or its design."
+      },
+      "publishable": true,
+      "production_publication": "awaiting explicit owner approval"
+    },
+    {
+      "id": "algeriantouch-jersey-collector-58",
+      "universe": "algeria-design",
+      "name": "Jersey Collector « 58 »",
+      "brand": "Algerian Touch",
+      "model_code": null,
+      "category": "Unisex / Jerseys",
+      "observed_price": {
+        "amount": 40.0,
+        "currency": "EUR"
+      },
+      "listing_url": "https://algeriantouch.fr/products/jersey-collector-58-wilayas",
+      "exists": true,
+      "exists_verified_on": "2026-12-03",
+      "exists_evidence": "HTTP 200 product page, title, price and gallery labels read on the page",
+      "description": "Oversize football-inspired jersey celebrating the 58 wilayas: white body, green and red ribbed collar and cuffs, green “58 WILAYAS” print on the chest and a large “58” with the ALGERIAN TOUCH wordmark on the back, gold star embroidery on the sleeve, gold octagonal embroidered patch on the shoulder, “LIMITED EDITION 2025” woven label at the hem (product page and gallery, captured 2026-12-03).",
+      "views": [
+        {
+          "view": "front",
+          "source_file": "img-02.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1810_1.jpg?v=1764521227",
+          "width": 4160,
+          "height": 6240,
+          "container_format": "JPEG",
+          "bytes": 1220669,
+          "sha256": "2ff8cdc5067f8594cb4e4deabbb3e4fb9e6bc50773e548447c79563145bbc36a",
+          "asset_path": "public/products/algeria-design/product-01/front.webp",
+          "asset_bytes": 655866,
+          "asset_sha256": "6aae0e89d6a140a745edf19ca12d1f61ed8dc5a3e9966a6e048eaa18c695d986",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/algeria-design/front.webp"
+        },
+        {
+          "view": "back",
+          "source_file": "img-03.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF2145.jpg?v=1764521227",
+          "width": 4160,
+          "height": 6240,
+          "container_format": "JPEG",
+          "bytes": 900254,
+          "sha256": "6c8e72703e66d2952bd7ea8a69c5c3da6b17b70e4f414ac791a09148e66b37c5",
+          "asset_path": "public/products/algeria-design/product-01/back.webp",
+          "asset_bytes": 481040,
+          "asset_sha256": "74958cadcc46423d891438bc4d3552a6cab68dc13b2ca90ec5434fddd517a73d",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/algeria-design/back.webp"
+        },
+        {
+          "view": "detail",
+          "source_file": "img-04.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1863_1.jpg?v=1764521227",
+          "width": 4160,
+          "height": 6240,
+          "container_format": "JPEG",
+          "bytes": 2087557,
+          "sha256": "363681cc22eb499bdf194ace7a5c4d99f08eeaf5aec3c8e712686c1449d7cb2e",
+          "asset_path": "public/products/algeria-design/product-01/detail.webp",
+          "asset_bytes": 1185526,
+          "asset_sha256": "4d4f606829af1f34072217f2cdc313baee0fc259a29434ea4454388a6253c267",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/algeria-design/detail.webp"
+        },
+        {
+          "view": "angle",
+          "source_file": "img-07.jpg",
+          "source_url": "https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1849_d495fcd1-8ae4-4724-ad88-38985d205ff4.jpg?v=1779148181",
+          "width": 4160,
+          "height": 6240,
+          "container_format": "JPEG",
+          "bytes": 1288543,
+          "sha256": "5affde3d0d930fa05c57478ae1e3e3037716af807bb17fe6fc0b5e5d32e30ccd",
+          "asset_path": "public/products/algeria-design/product-01/angle.webp",
+          "asset_bytes": 730694,
+          "asset_sha256": "f6372d6faac7e13491b4fcf11f23b0ae462a018c44bc1eceed7a78e5fc957568",
+          "transformation": "decode + re-encode to WebP q82, no crop, no resize, no colour change",
+          "review_thumbnail": "_review/algeria-design/angle.webp"
+        }
+      ],
+      "extra_views_on_page": [
+        {
+          "view": "campaign",
+          "source_file": "img-01.jpg",
+          "note": "outdoor group shot on the steps of Algiers; real photograph, kept as campaign reference"
+        },
+        {
+          "view": "detail_label",
+          "source_file": "img-05.jpg",
+          "note": "“LIMITED EDITION 2025” woven hem label, close-up"
+        },
+        {
+          "view": "detail_sleeve",
+          "source_file": "img-06.jpg",
+          "note": "sleeve star embroidery and green/red ribbing, close-up"
+        }
+      ],
+      "licence": {
+        "status": "OWNER-AUTHORISED — RIGHTS CLEARANCE HANDLED BY THE DZ WEAR OWNER",
+        "granted_by_supplier": false,
+        "cleared_by_owner": true,
+        "authorised_by": "DZ WEAR owner, 2026-12-03 (declared in writing in the working session)",
+        "written_permission_on_file": false,
+        "basis": "The photographs are Algerian Touch's own studio and Algiers campaign material; the Shopify store publishes no reuse licence. Supplier permission is therefore not on file; the owner has declared that they personally take charge of the authorisations and of the rights clearance before any publication, and that the catalogue preparation may proceed on that basis.",
+        "evidence_refs": [
+          "A5-owner-authorisation",
+          "A6-supplier-terms-review"
+        ],
+        "conditions": "No production publication until the owner's explicit approval; no alteration of the garment, its colour or its design."
+      },
+      "publishable": true,
+      "production_publication": "awaiting explicit owner approval"
+    }
+  ],
+  "universe_notes": [
+    {
+      "universe": "streetwear",
+      "reason": "Selected AS Colour Made Hood 5151. Two other suppliers were tested and dropped for the pilot: Stanley/Stella forbids any non-Stanley/Stella use of its product photos; Blankstyle and Printful publish imagery without granting a reuse licence."
+    },
+    {
+      "universe": "fitness",
+      "reason": "Selected AS Colour Staple Active Tee 5001A, the only openly distributed multi-view activewear set that could be verified. Gymshark, Nike and Adidas publish photography without a reuse licence."
+    },
+    {
+      "universe": "anime",
+      "reason": "Selected Hypland Demon Slayer Checkered Gradient Hoodie (Green): two 4446 x 4446 studio flats (front, back) plus a collection campaign frame. No detail or angle view is published for this colourway, so none is invented. The campaign frame is recorded but not written as an asset because two pink colourways share the frame."
+    },
+    {
+      "universe": "football",
+      "reason": "Selected the Nike Chivas de Guadalajara Men's Stadium SE 2026/27 jersey, sold by Azteca Soccer: four 2000 x 2000 official views (front, back, crest detail, model). Club and national-team kits were checked at Azteca Soccer, Soccer Post, Soccer Wearhouse, Soccer Corner and Pro Soccer; none had an Algeria product in stock with real photography."
+    },
+    {
+      "universe": "algeria-design",
+      "reason": "Selected Algerian Touch Jersey Collector « 58 » — an Algerian brand's own piece: 58 wilayas, national colours, seven real photographs (studio front/back, Algiers campaign, three macro details). Rejected for this universe, with reasons: DZAYERWEAR “213 Algeria Forever” and Maison DZ “Algérie Pays du Soleil” publish AI-generated campaign models and flat vector mockups; ADOUWA “One Way One Vision” mixes a flat mockup with AI campaign shots; Amazon POD “Algeria Emblem Hoodie” shows AI-generation artefacts; HBN Algérie resells imported brands (Wrung, La Piraterie, Hechbone) with no Algerian-themed design."
+    }
+  ],
+  "summary": {
+    "universes_attempted": 5,
+    "products_discovered": 5,
+    "products_publishable": 5,
+    "views_downloaded": 18,
+    "images_publishable": 18,
+    "assets_written": 18,
+    "universes_with_candidate": [
+      "algeria-design",
+      "anime",
+      "fitness",
+      "football",
+      "streetwear"
+    ],
+    "universes_without_candidate": []
+  }
+}

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planche contact — archive de recherche</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f6f5f2;
+        --surface: #ffffff;
+        --ink: #16181c;
+        --muted: #5d626b;
+        --line: #ddd9d1;
+        --blocked: #b42318;
+        --blocked-bg: #fdecea;
+        --warn: #8a5a00;
+        --warn-bg: #fff4d6;
+        --ok: #1b6b3a;
+        --ok-bg: #e6f4ea;
+        --radius: 14px;
+        --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101215;
+          --surface: #171a1f;
+          --ink: #f2f3f5;
+          --muted: #a2a8b2;
+          --line: #2a2f37;
+          --blocked: #ff8a80;
+          --blocked-bg: #3a1a18;
+          --warn: #ffd27a;
+          --warn-bg: #3a2f14;
+          --ok: #7ee2a8;
+          --ok-bg: #14301f;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 20px 64px;
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      .wrap { max-width: 1180px; margin: 0 auto; }
+      header h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.01em; }
+      header p { margin: 0; color: var(--muted); }
+      .verdict {
+        margin: 22px 0 30px;
+        padding: 18px 20px;
+        border: 1px solid var(--warn);
+        border-left-width: 6px;
+        border-radius: var(--radius);
+        background: var(--warn-bg);
+      }
+      .verdict strong { display: block; font-size: 17px; margin-bottom: 4px; color: var(--warn); }
+      .verdict p { margin: 0 0 8px; }
+      .verdict p:last-child { margin-bottom: 0; }
+      .legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; }
+      .pill {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+      .pill--blocked { background: var(--blocked-bg); color: var(--blocked); border: 1px solid var(--blocked); }
+      .pill--warn { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn); }
+      .pill--ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+      .pill--muted { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+      h2 { font-size: 18px; margin: 0 0 14px; }
+      .universes { display: grid; gap: 22px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; margin-bottom: 6px; }
+      .card-head h3 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+      .card-head .index { font: 600 12px/1 var(--mono); color: var(--muted); letter-spacing: 0.12em; }
+      .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+      .meta a { color: inherit; }
+      .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      figure { margin: 0; }
+      figure img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 10px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+      }
+      figcaption {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .missing {
+        aspect-ratio: 1;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 12.5px;
+        padding: 8px;
+      }
+      .note {
+        margin: 14px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .note strong { color: var(--ink); }
+      code { font-family: var(--mono); font-size: 0.92em; }
+      details { margin-top: 12px; }
+      summary { cursor: pointer; color: var(--muted); font-size: 13.5px; }
+      ul.urls { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--muted); }
+      ul.urls li { margin-bottom: 4px; overflow-wrap: anywhere; }
+      footer { margin-top: 34px; font-size: 13px; color: var(--muted); }
+      @media (max-width: 720px) {
+        .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media print {
+        body { background: #fff; color: #000; }
+        .card { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Planche contact — archive de recherche</h1>
+        <p>Pilote annulé le 3 décembre 2026 · 5 produits examinés · 18 vues retirées · document non publiable</p>
+      </header>
+
+      <div class="verdict">
+        <strong>Les cinq produits et les dix-huit photos du pilote ont été retirés.</strong>
+        <p>
+          Les fichiers ont été supprimés de <code>public/products/</code> et les produits retirés des aperçus
+          <code>_preview</code>. Aucune image du pilote n'est utilisée par le storefront. Les produits et les
+          photos seront ajoutés manuellement par le propriétaire, à partir de ses propres articles et prises de vue.
+        </p>
+        <p>
+          Cette planche ne conserve que la trace écrite de la recherche : produits identifiés, prix constatés,
+          sources, licences et liste des vues examinées. Les vignettes <code>_review/</code> ont été supprimées ;
+          aucune image ne subsiste, ni ici, ni dans <code>public/</code>.
+        </p>
+      </div>
+
+      <ul class="legend">
+        <li><span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span></li>
+        <li><span class="pill pill--warn">REJETÉ — IA OU MAQUETTE</span></li>
+        <li><span class="pill pill--muted">VUE MANQUANTE NON INVENTÉE</span></li>
+      </ul>
+
+      <h2>Les cinq univers examinés</h2>
+      <div class="universes">
+        <section class="card" id="anime">
+          <div class="card-head">
+            <span class="index">01</span>
+            <h3>Anime — Demon Slayer Checkered Gradient Hoodie (Green)</h3>
+            <span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span><span class="pill pill--muted">2 vues examinées</span><span class="pill pill--muted">VUE MANQUANTE NON INVENTÉE</span>
+          </div>
+          <p class="meta">Hypland · 90.00 USD — soit 12 700 DZD servis en Algérie constatés sur la fiche · <a href="https://hypland.com/products/demon-slayer-checkered-gradient-hoodie-green" rel="noopener">fiche produit</a> · Unisex / Hoodies</p>
+          <ul class="urls" style="margin-top: 0">
+            <li><strong>face</strong> — 4446×4446 px, jpeg — <code>public/products/anime/product-01/front.webp</code> supprimé</li>
+            <li><strong>dos</strong> — 4446×4446 px, jpeg — <code>public/products/anime/product-01/back.webp</code> supprimé</li>
+          </ul>
+          <p class="meta" style="margin-top:10px">Vue(s) non publiée(s) par la boutique, donc non inventée(s) : détail, angle 3/4.</p>
+          <p class="note"><strong>Produit :</strong> Demon Slayer x Hypland zip hoodie in green. Black and green checkered gradient print across the hem, pocket and sleeves, embroidered Demon Slayer and Hypland chest marks, a large black Japanese kanji graphic across the back, silver-tone zip with pull tab (shop gallery, captured 2026-12-03).</p>
+          <details>
+            <summary>Sources des images, licences et conditions</summary>
+            <ul class="urls">
+              <li><strong>face</strong> — https://cdn.shopify.com/s/files/1/1330/6165/files/C21624EA-E45F-4A59-BFAE-6F53BA79C721.jpg?v=1776513337</li>
+              <li><strong>dos</strong> — https://cdn.shopify.com/s/files/1/1330/6165/files/C20F82CC-F677-4B72-81E0-E78EA436703E.jpg?v=1776513337</li>
+              <li><em>campagne (non écrit) — studio campaign of the three colourways; the green hoodie is worn by the model on the left, the two pink hoodies in front are a different colourway — kept out of the assets for that reason</em></li>
+              <li><strong>Prix</strong> — Shopify Markets serves this price to Algeria in DZD; the same page read with a US country context shows $90.00 USD.</li>
+              <li>Statut : <strong>archive de recherche</strong>. Le produit a été identifié, ses vues examinées, puis l'ensemble a été retiré le 3 décembre 2026.</li>
+              <li>Fichiers : <code>public/products/anime/product-01/</code> — <strong>supprimés</strong>. Aucun produit, aucune photo n'est publié ni publiable.</li>
+            </ul>
+          </details>
+        </section>
+        <section class="card" id="streetwear">
+          <div class="card-head">
+            <span class="index">02</span>
+            <h3>Streetwear — Made Hood</h3>
+            <span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span><span class="pill pill--muted">4 vues examinées</span><span class="pill pill--muted">VUE MANQUANTE NON INVENTÉE</span>
+          </div>
+          <p class="meta">AS Colour · code 5151 · 60.00 USD constatés sur la fiche · <a href="https://ascolour.com/made-hood-5151/" rel="noopener">fiche produit</a> · Mens / Sweatshirts</p>
+          <ul class="urls" style="margin-top: 0">
+            <li><strong>face</strong> — 1500×1500 px, jpeg — <code>public/products/streetwear/product-01/front.webp</code> supprimé</li>
+            <li><strong>dos</strong> — 1500×1500 px, webp — <code>public/products/streetwear/product-01/back.webp</code> supprimé</li>
+            <li><strong>angle 3/4</strong> — 1500×1500 px, webp — <code>public/products/streetwear/product-01/angle.webp</code> supprimé</li>
+            <li><strong>profil</strong> — 1500×1500 px, webp — <code>public/products/streetwear/product-01/side.webp</code> supprimé</li>
+          </ul>
+          <p class="meta" style="margin-top:10px">Vue(s) non publiée(s) par la boutique, donc non inventée(s) : détail.</p>
+          <p class="note"><strong>Produit :</strong> Relaxed-fit heavyweight hood with dropped shoulders, 14.7 oz / 100% cotton, drawcord hood, preshrunk (shop page text, captured 2026-12-03).</p>
+          <details>
+            <summary>Sources des images, licences et conditions</summary>
+            <ul class="urls">
+              <li><strong>face</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19363/5151_MADE_HOOD_FRONT__21638.1738888512.jpg?c=1</li>
+              <li><strong>dos</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19366/5151_MADE_HOOD_BACK__42144.1739328203.jpg?c=1</li>
+              <li><strong>angle 3/4</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19364/5151_MADE_HOOD_TURN__41497.1739328203.jpg?c=1</li>
+              <li><strong>profil</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/1121/19365/5151_MADE_HOOD_SIDE__98611.1739328203.jpg?c=1</li>
+              <li><em>colourways (non écrit) — flat lay of the four colourways; not a close-up detail</em></li>
+              <li><em>front_variant (non écrit) — second front shot, hands in pocket</em></li>
+              <li>Statut : <strong>archive de recherche</strong>. Le produit a été identifié, ses vues examinées, puis l'ensemble a été retiré le 3 décembre 2026.</li>
+              <li>Fichiers : <code>public/products/streetwear/product-01/</code> — <strong>supprimés</strong>. Aucun produit, aucune photo n'est publié ni publiable.</li>
+            </ul>
+          </details>
+        </section>
+        <section class="card" id="football">
+          <div class="card-head">
+            <span class="index">03</span>
+            <h3>Football — Chivas de Guadalajara Men&#x27;s Stadium SE 2026/27 Jersey</h3>
+            <span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span><span class="pill pill--muted">4 vues examinées</span>
+          </div>
+          <p class="meta">Nike · code Stadium SE 2026/27 · 99.99 USD constatés sur la fiche · <a href="https://www.aztecasoccer.com/products/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white" rel="noopener">fiche produit</a> · Mens / Football jerseys</p>
+          <ul class="urls" style="margin-top: 0">
+            <li><strong>face</strong> — 2000×2000 px, jpeg — <code>public/products/football/product-01/front.webp</code> supprimé</li>
+            <li><strong>dos</strong> — 2000×2000 px, jpeg — <code>public/products/football/product-01/back.webp</code> supprimé</li>
+            <li><strong>détail</strong> — 2000×2000 px, jpeg — <code>public/products/football/product-01/detail.webp</code> supprimé</li>
+            <li><strong>angle 3/4</strong> — 2000×2000 px, jpeg — <code>public/products/football/product-01/angle.webp</code> supprimé</li>
+          </ul>
+          
+          <p class="note"><strong>Produit :</strong> Nike Stadium replica of the Chivas de Guadalajara 2026/27 jersey: green body, white and red ribbed collar and cuffs, red shoulder piping, embroidered Nike swoosh and Club Deportivo Guadalajara crest, woven jock tag at the hem (product page and gallery, captured 2026-12-03).</p>
+          <details>
+            <summary>Sources des images, licences et conditions</summary>
+            <ul class="urls">
+              <li><strong>face</strong> — https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-front.jpg?v=1796244177</li>
+              <li><strong>dos</strong> — https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-back.jpg?v=1796244177</li>
+              <li><strong>détail</strong> — https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-crest.jpg?v=1796244177</li>
+              <li><strong>angle 3/4</strong> — https://cdn.shopify.com/s/files/1/0249/7101/8328/files/nike-chivas-de-guadalajara-mens-stadium-se-2026-27-jersey-green-white-model.jpg?v=1796244178</li>
+              <li>Statut : <strong>archive de recherche</strong>. Le produit a été identifié, ses vues examinées, puis l'ensemble a été retiré le 3 décembre 2026.</li>
+              <li>Fichiers : <code>public/products/football/product-01/</code> — <strong>supprimés</strong>. Aucun produit, aucune photo n'est publié ni publiable.</li>
+            </ul>
+          </details>
+        </section>
+        <section class="card" id="algeria-design">
+          <div class="card-head">
+            <span class="index">04</span>
+            <h3>Algeria Design — Jersey Collector « 58 »</h3>
+            <span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span><span class="pill pill--muted">4 vues examinées</span>
+          </div>
+          <p class="meta">Algerian Touch · 40.00 EUR constatés sur la fiche · <a href="https://algeriantouch.fr/products/jersey-collector-58-wilayas" rel="noopener">fiche produit</a> · Unisex / Jerseys</p>
+          <ul class="urls" style="margin-top: 0">
+            <li><strong>face</strong> — 4160×6240 px, jpeg — <code>public/products/algeria-design/product-01/front.webp</code> supprimé</li>
+            <li><strong>dos</strong> — 4160×6240 px, jpeg — <code>public/products/algeria-design/product-01/back.webp</code> supprimé</li>
+            <li><strong>détail</strong> — 4160×6240 px, jpeg — <code>public/products/algeria-design/product-01/detail.webp</code> supprimé</li>
+            <li><strong>angle 3/4</strong> — 4160×6240 px, jpeg — <code>public/products/algeria-design/product-01/angle.webp</code> supprimé</li>
+          </ul>
+          
+          <p class="note"><strong>Produit :</strong> Oversize football-inspired jersey celebrating the 58 wilayas: white body, green and red ribbed collar and cuffs, green “58 WILAYAS” print on the chest and a large “58” with the ALGERIAN TOUCH wordmark on the back, gold star embroidery on the sleeve, gold octagonal embroidered patch on the shoulder, “LIMITED EDITION 2025” woven label at the hem (product page and gallery, captured 2026-12-03).</p>
+          <details>
+            <summary>Sources des images, licences et conditions</summary>
+            <ul class="urls">
+              <li><strong>face</strong> — https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1810_1.jpg?v=1764521227</li>
+              <li><strong>dos</strong> — https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF2145.jpg?v=1764521227</li>
+              <li><strong>détail</strong> — https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1863_1.jpg?v=1764521227</li>
+              <li><strong>angle 3/4</strong> — https://cdn.shopify.com/s/files/1/0890/0139/4440/files/DSF1849_d495fcd1-8ae4-4724-ad88-38985d205ff4.jpg?v=1779148181</li>
+              <li><em>campagne (non écrit) — outdoor group shot on the steps of Algiers; real photograph, kept as campaign reference</em></li>
+              <li><em>detail_label (non écrit) — “LIMITED EDITION 2025” woven hem label, close-up</em></li>
+              <li><em>detail_sleeve (non écrit) — sleeve star embroidery and green/red ribbing, close-up</em></li>
+              <li>Statut : <strong>archive de recherche</strong>. Le produit a été identifié, ses vues examinées, puis l'ensemble a été retiré le 3 décembre 2026.</li>
+              <li>Fichiers : <code>public/products/algeria-design/product-01/</code> — <strong>supprimés</strong>. Aucun produit, aucune photo n'est publié ni publiable.</li>
+            </ul>
+          </details>
+        </section>
+        <section class="card" id="fitness">
+          <div class="card-head">
+            <span class="index">05</span>
+            <h3>Fitness — Staple Active Tee</h3>
+            <span class="pill pill--blocked">ARCHIVE — PRODUIT ET PHOTOS RETIRÉS</span><span class="pill pill--muted">4 vues examinées</span><span class="pill pill--muted">VUE MANQUANTE NON INVENTÉE</span>
+          </div>
+          <p class="meta">AS Colour · code 5001A · 34.00 USD constatés sur la fiche · <a href="https://ascolour.com/mens-staple-active-tee-5001a/" rel="noopener">fiche produit</a> · Mens / Activewear</p>
+          <ul class="urls" style="margin-top: 0">
+            <li><strong>face</strong> — 1500×1500 px, jpeg — <code>public/products/fitness/product-01/front.webp</code> supprimé</li>
+            <li><strong>dos</strong> — 1500×1500 px, webp — <code>public/products/fitness/product-01/back.webp</code> supprimé</li>
+            <li><strong>angle 3/4</strong> — 1500×1500 px, webp — <code>public/products/fitness/product-01/angle.webp</code> supprimé</li>
+            <li><strong>profil</strong> — 1500×1500 px, webp — <code>public/products/fitness/product-01/side.webp</code> supprimé</li>
+          </ul>
+          <p class="meta" style="margin-top:10px">Vue(s) non publiée(s) par la boutique, donc non inventée(s) : détail.</p>
+          <p class="note"><strong>Produit :</strong> Lightweight performance tee, 5.3 oz / 100% recycled polyester, neck ribbing, breathable (shop page text, captured 2026-12-03).</p>
+          <details>
+            <summary>Sources des images, licences et conditions</summary>
+            <ul class="urls">
+              <li><strong>face</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14600/5001A_STAPLE_ACTIVE_TEE_FRONT__55268.1713216242.jpg?c=1</li>
+              <li><strong>dos</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14605/5001A_STAPLE_ACTIVE_TEE_BACK__64798.1713216243.jpg?c=1</li>
+              <li><strong>angle 3/4</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14603/5001A_STAPLE_ACTIVE_TEE_TURN__86544.1713216243.jpg?c=1</li>
+              <li><strong>profil</strong> — https://cdn11.bigcommerce.com/s-hsi95a83fz/images/stencil/1500w/products/528/14602/5001A_STAPLE_ACTIVE_TEE_SIDE__79189.1713216243.jpg?c=1</li>
+              <li><em>front_variant (non écrit) — second front shot, hand in pocket</em></li>
+              <li>Statut : <strong>archive de recherche</strong>. Le produit a été identifié, ses vues examinées, puis l'ensemble a été retiré le 3 décembre 2026.</li>
+              <li>Fichiers : <code>public/products/fitness/product-01/</code> — <strong>supprimés</strong>. Aucun produit, aucune photo n'est publié ni publiable.</li>
+            </ul>
+          </details>
+        </section>
+      </div>
+
+      <footer>
+        <p>
+          Écarts assumés : l'univers Anime n'a que deux vues studio (face, dos) — Hypland ne publie ni détail ni
+          angle pour ce coloris. L'univers Algeria Design est représenté par le maillot « 58 » d'Algerian Touch,
+          marque algérienne : sept vraies photos, dont quatre écrites comme vues produit. Les univers Streetwear et
+          Fitness n'ont pas de vue « détail » publiée par AS Colour.
+        </p>
+        <p>
+          Rejetés pendant la recherche, avec motif : DZAYERWEAR et Maison DZ (visuels générés par IA et maquettes
+          vectorielles), ADOUWA (maquette à plat + mannequins IA), Amazon POD « Algeria Emblem Hoodie » (artefacts
+          d'IA), HBN Algérie (revendeur de marques importées, aucun design algérien). Contact sheet généré depuis
+          <code>pilot-manifest.json</code>.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

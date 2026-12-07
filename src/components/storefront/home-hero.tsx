@@ -5,9 +5,9 @@ import type { CatalogueProduct, StoreSettings } from "@/lib/queries";
 /**
  * Campaign hero.
  *
- * The previous campaign photograph, full width, with no slogan on top of it.
- * The hero is a frame: the picture carries the statement, and the single line
- * of small print under it says what the picture is and is not.
+ * The previous campaign photograph, full width, with no slogan and no small
+ * print under it. The hero is a frame: the picture carries the statement, and
+ * the page starts straight into the universes below it.
  *
  * Two crops of the same shoot are served: the wide 16:9 group shot from 641px
  * up, and its square crop under it, so the four silhouettes fill a phone
@@ -49,8 +49,6 @@ export function HomeHero({
           />
         </picture>
       </div>
-
-      <p className="dz-hero-note container-page">{t("home.campaign.disclaimer")}</p>
     </section>
   );
 }

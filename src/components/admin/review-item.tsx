@@ -2,20 +2,25 @@ import { Check, Trash2, X } from "lucide-react";
 import { StarRating } from "@/components/storefront/star-rating";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/form";
 import { useI18n } from "@/lib/i18n-context";
 import { formatRelative } from "@/lib/format";
-import type { AdminReview } from "@/lib/admin-reviews";
+import type { AdminReview, ReviewProductOption } from "@/lib/admin-reviews";
 
 /** One review in the moderation list, with approve or unpublish, and delete. */
 export function ReviewItem({
   review,
   busy,
+  productOptions,
   onApprove,
+  onAssign,
   onDelete,
 }: {
   review: AdminReview;
   busy: boolean;
+  productOptions: ReviewProductOption[];
   onApprove: (approved: boolean) => void;
+  onAssign: (productId: string | null) => void;
   onDelete: () => void;
 }) {
   const { t, locale } = useI18n();
@@ -37,6 +42,25 @@ export function ReviewItem({
       {review.products && <p className="text-xs text-on-surface-muted">{review.products.name}</p>}
 
       <p className="whitespace-pre-line text-sm text-on-surface-muted">{review.comment}</p>
+
+      {/* A review with no product reaches no Product snippet, so it can be put
+          back on a real product from here. */}
+      <label className="flex flex-wrap items-center gap-2 text-xs text-on-surface-muted">
+        {t("admin.reviews.product")}
+        <Select
+          value={review.product_id ?? ""}
+          disabled={busy}
+          onChange={(event) => onAssign(event.target.value || null)}
+          className="max-w-xs"
+        >
+          <option value="">{t("admin.reviews.noProduct")}</option>
+          {productOptions.map((product) => (
+            <option key={product.id} value={product.id}>
+              {product.name}
+            </option>
+          ))}
+        </Select>
+      </label>
 
       <div className="flex flex-wrap gap-2">
         {review.is_approved ? (

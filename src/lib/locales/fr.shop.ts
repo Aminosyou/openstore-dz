@@ -14,8 +14,6 @@ export const frShop = {
   "home.campaign.world2": "Bordeaux · Essentiel",
   "home.campaign.world3": "Anime · Roronoa Zoro",
   "home.campaign.world4": "Algérie · Design Casbah",
-  "home.campaign.disclaimer":
-    "Image de campagne DZ WEAR : une direction artistique, pas une représentation garantie des pièces en stock.",
   "home.hero.fallback":
     "La prochaine collection est en cours de shooting. Découvrez ce qui est déjà disponible.",
   "home.universes.eyebrow": "Cinq univers. Un seul style.",

@@ -74,3 +74,6 @@ scripts/catalogue/manifest.json
 
 # local Vercel token, never committed
 .vercel-token*
+
+.vercel
+.env*

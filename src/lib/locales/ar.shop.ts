@@ -13,8 +13,6 @@ export const arShop = {
   "home.campaign.world2": "عنابي · أساسي",
   "home.campaign.world3": "أنيمي · رورونوا زورو",
   "home.campaign.world4": "الجزائر · تصميم القصبة",
-  "home.campaign.disclaimer":
-    "صورة حملة DZ WEAR: اتجاه فني، وليست تمثيلاً مضموناً للقطع المتوفرة في المخزون.",
   "home.hero.fallback": "التشكيلة القادمة قيد التصوير. تصفح ما هو متوفر الآن.",
   "home.universes.eyebrow": "خمسة عوالم. ستايل واحد.",
   "home.universes.title": "اختر عالمك",

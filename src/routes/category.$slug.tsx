@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n-context";
 import { categoriesQuery, useCategories } from "@/lib/queries";
 import { localized } from "@/lib/i18n";
 import { EMPTY_FILTERS, cataloguePageQuery } from "@/lib/catalogue";
+import { SITE_NAME, pageTitle } from "@/lib/site";
 
 export const Route = createFileRoute("/category/$slug")({
   loader: async ({ context, params }) => {
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/category/$slug")({
   },
   head: ({ loaderData, match }) => {
     const category = loaderData?.category;
-    if (!category) return { meta: [{ title: "OpenStore DZ" }] };
+    if (!category) return { meta: [{ title: SITE_NAME }] };
     const name = localized(match.context.locale, category.name, category.name_fr);
-    const title = `${name} | OpenStore DZ`;
+    const title = pageTitle(name);
     const description = category.description?.trim() || title;
     return {
       meta: [

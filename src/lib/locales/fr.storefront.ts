@@ -156,7 +156,7 @@ export const frStorefront = {
   "reviews.write": "Laisser un avis",
   "reviews.yourName": "Votre nom",
   "reviews.rating": "Note",
-  "reviews.comment": "Votre avis",
+  "reviews.comment": "Votre avis sur le produit (tissu, taille, qualité)",
   "reviews.submit": "Envoyer l'avis",
   "reviews.thanks": "Merci",
   "reviews.thanksBody": "Votre avis sera visible après validation par la boutique.",

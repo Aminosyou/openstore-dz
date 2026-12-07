@@ -6,6 +6,51 @@ All notable changes to OpenStore DZ. Format follows
 
 ## [Unreleased]
 
+**Added: product snippets carry the reviews Search Console asked for.** Google reported
+`review` and `aggregateRating` missing on every product page. The rating was already
+emitted, but only when a product had reviews, and no `review` array was ever written. A
+product with approved reviews now emits one `Review` node per review (author, rating, body,
+date, photo), capped at ten so the JSON-LD stays small, while `aggregateRating` still counts
+every review. The moderation screen gains a product picker, because a review whose product
+was deleted keeps its text with `product_id` null and therefore reached no product page;
+`assignReviewToProduct` in `src/lib/admin-reviews.ts` puts it back on a real product, and
+the assistant gets `set_review_product` for the same move. The
+review form now asks about the garment (fabric, fit, quality) rather than the delivery,
+which is what Google accepts as a product review.
+
+**Fixed: Google read the shop as "OpenStore DZ".** Every page now names DZ WEAR in its
+title, and the shop publishes a sitemap. Category, product, catalogue and universe pages
+built their `<title>` from a hardcoded platform name, so a search result showed "OpenStore
+DZ" over a shop that had been renamed; they now share one `pageTitle()` in `src/lib/site.ts`
+and read "ناروتو | DZ WEAR", "المنتجات | DZ WEAR", and so on. `/sitemap.xml` is new: a
+server route that renders the seven static pages, every active category and every published
+product (302 URLs today) as XML, read through the anonymous key so drafts and archived
+pieces never appear, and cached at the edge for an hour. `robots.txt` points at it and
+keeps the cart, checkout, account, order and filtered-catalogue URLs out of the index.
+`/anime` no longer 307-redirects to `?type=all`, so the sitemap lists a URL the server
+answers with 200. Verified on production: all eight routes 200, titles carry "| DZ WEAR",
+the sitemap parses as XML with no duplicates and no non-canonical origins, and
+`/favicon.ico` serves the mark.
+
+**Added: the shop describes itself to Google in JSON-LD.** Every storefront page now carries
+an `Organization` ("DZ WEAR", its logo, phone, email, address and social profiles) and a
+`WebSite` with the sitelinks search box pointed at `/search`. Each product page adds a
+`Product`: localized name and description, every photo as an absolute URL, the SKU, the
+brand, and an `AggregateOffer` in DZD spanning the cheapest and dearest size with the real
+stock as `InStock`/`OutOfStock`. An `aggregateRating` is emitted only when reviews exist,
+because Google treats a rating with nothing behind it as spam. The builders are in
+`src/lib/structured-data.ts`, rendered by `src/components/json-ld.tsx`; neither admin nor
+account pages emit them. `<` is escaped in the JSON so a description cannot close the
+script early. The Organization also lists the Instagram and Facebook profiles as `sameAs`,
+and the single written address is split so `addressLocality` is its own field, which Google
+had flagged as missing in the Rich Results test.
+
+**Fixed: `update_settings`, `update_product` and `set_order_tracking` reported "Not found."
+after a successful save.** They read the result of a bare `.update()`, which Supabase answers
+with `data: null`, through `must()`, which treats null as a missing row. The write went
+through every time; only the answer was wrong, so a saved change looked refused. They now
+check the error and nothing else.
+
 **Added: the Anime universe can be browsed by shape and filtered.** Anime now carries two
 axes instead of one. The landing page keeps the nine collections first and adds a "shop by
 shape" band with live counts for oversize tees and hoodies, each opening a new page at
