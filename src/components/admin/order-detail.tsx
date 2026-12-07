@@ -9,6 +9,7 @@ import { formatDzd } from "@/lib/format";
 import { wilayaLabel } from "@/lib/wilayas";
 import { setOrderStatus, type AdminOrder, type OrderStatus } from "@/lib/admin";
 import type { PhoneHistory } from "@/lib/admin-phones";
+import { trackPurchaseConfirmed } from "@/lib/tracking";
 import { BlockPhoneButton } from "./phone-guard";
 import { CarrierAction, PickupOffice } from "./carrier-action";
 import { DeleteOrderButton } from "./order-delete";
@@ -116,10 +117,14 @@ function OrderActions({ order }: { order: AdminOrder }) {
             : {};
       await setOrderStatus(order.id, input.status, extra);
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       void queryClient.invalidateQueries({ queryKey: ["admin_orders"] });
       setRefusing(false);
       setReason("");
+      // Secondary conversion: the order survived the confirmation call. A
+      // refusal never takes this branch, and the duplicate guard keeps a double
+      // click from reporting the same order twice.
+      if (variables.status === "confirmed") trackPurchaseConfirmed(order);
     },
   });
 

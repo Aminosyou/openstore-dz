@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { formatDzd } from "@/lib/format";
 import { useI18n } from "@/lib/i18n-context";
 import { placeOrder } from "@/lib/order";
+import { trackPurchaseCreated } from "@/lib/tracking";
 import { useStoreSettings, type CatalogueVariant } from "@/lib/queries";
 
 /**
@@ -37,6 +38,8 @@ export function QuickOrder({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [placed, setPlaced] = useState<string | null>(null);
+  // Same double-submit guard as the cart checkout: one order, one conversion.
+  const submitLock = useRef(false);
 
   if (placed) return <QuickOrderPlaced token={placed} phone={form.phone} />;
   if (settings && !settings.accepts_cod) return null;
@@ -55,12 +58,14 @@ export function QuickOrder({
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!purchasable) return;
+    if (!purchasable || submitLock.current) return;
+    submitLock.current = true;
     setSubmitting(true);
     setError(null);
     const result = await placeOrder(toCustomer(form), [{ variant_id: selected.id, quantity }]);
     setSubmitting(false);
     if (result.error || !result.token) {
+      submitLock.current = false;
       setError(
         result.code
           ? t(`checkout.error.${result.code}`)
@@ -69,6 +74,8 @@ export function QuickOrder({
       return;
     }
     setPlaced(result.token);
+    // Fires only for a stored order, with the value Supabase computed.
+    void trackPurchaseCreated(result.token);
   };
 
   const row = (label: string, value: string, strong = false) => (

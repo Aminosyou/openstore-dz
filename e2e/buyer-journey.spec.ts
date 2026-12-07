@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+﻿import { test, expect, type Locator, type Page } from "@playwright/test";
 
 /**
  * The buyer journey, end to end.
@@ -10,10 +10,59 @@ import { test, expect } from "@playwright/test";
  * `E2E-TEST` so the rows are identifiable, and `npm run test:e2e:cleanup` removes
  * them. Skipping the write would leave the most failure-prone step — the
  * `place_order` transaction against live RLS — untested.
+ *
+ * It also asserts the Google Ads conversion: one purchase event per order, with
+ * the value Supabase stored, and never on a rejected order or a reload.
  */
 
 const CUSTOMER = "E2E-TEST";
 const PHONE = "0555111222";
+
+type PurchaseEvent = {
+  event?: string;
+  ecommerce?: { transaction_id?: string; value?: number; currency?: string; items?: unknown[] };
+};
+
+/** Conversion events, as GTM would read them from the data layer. */
+async function purchaseEvents(page: Page): Promise<PurchaseEvent[]> {
+  return page.evaluate(() =>
+    ((window as unknown as { dataLayer?: PurchaseEvent[] }).dataLayer ?? []).filter(
+      (entry) => typeof entry === "object" && entry !== null && "event" in entry,
+    ),
+  );
+}
+
+/** The duplicate guard's ledger, the only thing that survives a reload. */
+async function sentLedger(page: Page): Promise<string> {
+  return page.evaluate(() => window.localStorage.getItem("dz-tracking-sent-v1") ?? "");
+}
+
+async function expectOnePurchase(page: Page): Promise<PurchaseEvent> {
+  await expect.poll(() => purchaseEvents(page), { timeout: 20_000 }).toHaveLength(1);
+  return (await purchaseEvents(page))[0];
+}
+
+/** The address fields both order forms share. */
+async function fillAddress(scope: Page | Locator): Promise<void> {
+  await scope.getByLabel(/الاسم الكامل/).fill(CUSTOMER);
+  await scope.getByLabel(/رقم الهاتف/).fill(PHONE);
+  await scope.getByLabel(/^الولاية/).selectOption({ index: 1 });
+  await scope.getByLabel(/العنوان الكامل/).fill("10 rue des tests, Alger");
+}
+
+/** Product page, then the inline order form "Commander" opens. */
+async function openQuickOrder(page: Page): Promise<Locator> {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const productPath = await page
+    .locator('.product-grid a[href^="/product/"]')
+    .first()
+    .getAttribute("href");
+  await page.goto(productPath!, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /اطلب الآن/ }).click();
+  const form = page.locator("#order-form");
+  await expect(form).toBeVisible();
+  return form;
+}
 
 test.describe("buyer journey", () => {
   test("browse, add to cart, check out, and track the order", async ({ page }) => {
@@ -41,12 +90,7 @@ test.describe("buyer journey", () => {
     // 4. Checkout
     await drawer.getByRole("link", { name: /إتمام الطلب/ }).click();
     await expect(page).toHaveURL(/\/checkout$/);
-
-    await page.getByLabel(/الاسم الكامل/).fill(CUSTOMER);
-    await page.getByLabel(/رقم الهاتف/).fill(PHONE);
-    await page.getByLabel(/^الولاية/).selectOption({ index: 1 });
-    await page.getByLabel(/العنوان الكامل/).fill("10 rue des tests, Alger");
-
+    await fillAddress(page);
     await page.getByRole("button", { name: /تأكيد الطلب/ }).click();
 
     // 5. Confirmation — the token is the buyer's only handle on the order.
@@ -54,11 +98,56 @@ test.describe("buyer journey", () => {
       timeout: 20_000,
     });
 
+    // 5b. Exactly one purchase event, with the amount stored in Supabase.
+    const purchase = await expectOnePurchase(page);
+    expect(purchase.event).toBe("dz_purchase_created");
+    expect(purchase.ecommerce?.currency).toBe("DZD");
+    expect(purchase.ecommerce?.value).toBeGreaterThan(0);
+    expect(purchase.ecommerce?.transaction_id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
+    );
+    // No personal data may reach Google.
+    expect(JSON.stringify(purchase)).not.toContain(PHONE);
+    expect(JSON.stringify(purchase)).not.toContain(CUSTOMER);
+
+    const token = purchase.ecommerce!.transaction_id!;
+
+    // 5c. A reload must not report the same order again. The data layer is
+    // rebuilt empty, so the proof is the ledger the guard wrote.
+    await page.reload({ waitUntil: "networkidle" });
+    expect(await purchaseEvents(page)).toHaveLength(0);
+    expect(await sentLedger(page)).toContain(token);
+
     // 6. Track it
-    await page.getByRole("link", { name: /تتبع طلبي/ }).click();
-    await expect(page).toHaveURL(/\/order\//);
+    await page.goto(`/order/${token}`, { waitUntil: "networkidle" });
     await expect(page.getByText(/بانتظار التأكيد/).first()).toBeVisible();
     await expect(page.getByText(CUSTOMER)).toBeVisible();
+  });
+
+  test("orders straight from the product page and reports one purchase", async ({ page }) => {
+    const form = await openQuickOrder(page);
+    await fillAddress(form);
+    await form.getByRole("button", { name: /تأكيد الطلب/ }).click();
+
+    await expect(page.getByRole("heading", { name: /تم استلام طلبك/ })).toBeVisible({
+      timeout: 20_000,
+    });
+    expect((await expectOnePurchase(page)).ecommerce?.currency).toBe("DZD");
+  });
+
+  test("a double submit places and reports one order", async ({ page }) => {
+    const form = await openQuickOrder(page);
+    await fillAddress(form);
+
+    // Two submit events in the same tick, before React can disable the button.
+    await form.evaluate((node) => {
+      node.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      node.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+    });
+
+    await expectOnePurchase(page);
+    const ledger = await sentLedger(page);
+    expect(ledger.split("dz_purchase_created:").length - 1).toBe(1);
   });
 
   test("an invalid phone is rejected by the database, not just the browser", async ({ page }) => {
@@ -70,22 +159,24 @@ test.describe("buyer journey", () => {
       .getByRole("link", { name: /إتمام الطلب/ })
       .click();
 
-    await page.getByLabel(/الاسم الكامل/).fill(CUSTOMER);
+    await fillAddress(page);
     // Bypass the native pattern attribute the way a crafted request would, so
     // this exercises the trigger rather than the browser's own validation.
     await page.getByLabel(/رقم الهاتف/).evaluate((el) => el.removeAttribute("pattern"));
     await page.getByLabel(/رقم الهاتف/).fill("nope");
-    await page.getByLabel(/^الولاية/).selectOption({ index: 1 });
-    await page.getByLabel(/العنوان الكامل/).fill("10 rue des tests, Alger");
-
     await page.getByRole("button", { name: /تأكيد الطلب/ }).click();
 
     // The database's own message must surface, not a generic failure.
     await expect(page.getByRole("alert")).toContainText(/Invalid Algerian phone/i, {
       timeout: 20_000,
     });
-  });
 
+    // A rejected order is not a conversion.
+    expect(await purchaseEvents(page)).toHaveLength(0);
+  });
+});
+
+test.describe("order tracking", () => {
   test("tracking an unknown token says so instead of erroring", async ({ page }) => {
     await page.goto("/order/00000000-0000-4000-8000-000000000000", {
       waitUntil: "networkidle",

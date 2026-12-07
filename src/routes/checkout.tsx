@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { StoreLayout } from "@/components/storefront/store-layout";
@@ -15,6 +15,7 @@ import { pickupFee, resolveDelivery, useDeliveryZones } from "@/lib/delivery";
 import { DeliveryChoice } from "@/components/storefront/delivery-choice";
 import { isDemoShop } from "@/components/storefront/demo-banner";
 import { placeOrder } from "@/lib/order";
+import { trackPurchaseCreated } from "@/lib/tracking";
 
 export const Route = createFileRoute("/checkout")({
   head: ({ match }) => ({ meta: [{ title: translate(match.context.locale, "checkout.title") }] }),
@@ -31,6 +32,9 @@ function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [placedToken, setPlacedToken] = useState<string | null>(null);
+  // Guards against a double click and a keyboard repeat. The disabled button
+  // only holds after React re-renders, which is after the second event fired.
+  const submitLock = useRef(false);
 
   if (placedToken) return <OrderPlaced token={placedToken} phone={form.phone} />;
 
@@ -60,6 +64,8 @@ function CheckoutPage() {
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (submitLock.current) return;
+    submitLock.current = true;
     setSubmitting(true);
     setError(null);
     const result = await placeOrder(
@@ -70,6 +76,7 @@ function CheckoutPage() {
     if (result.error || !result.token) {
       // Known refusals are translated; anything else is the database's own message,
       // which is written for a human.
+      submitLock.current = false;
       setError(
         result.code
           ? t(`checkout.error.${result.code}`)
@@ -79,6 +86,10 @@ function CheckoutPage() {
     }
     cart.clear();
     setPlacedToken(result.token);
+    // Only a token from the database earns a conversion. A rejected order never
+    // reaches this line, and the tracking module reads the stored total back
+    // rather than trusting the cart's display price.
+    void trackPurchaseCreated(result.token);
   };
 
   return (

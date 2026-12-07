@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, createRootRouteWithContext, Scripts, HeadContent } from "@tanstack/react-router";
 import type { QueryClient } from "@tanstack/react-query";
@@ -19,6 +20,7 @@ import { themeBootstrapScript } from "@/lib/theme";
 import { localeBootstrapScript, translate } from "@/lib/i18n";
 import { readLocale } from "@/lib/locale-cookie";
 import { storeSettingsQuery } from "@/lib/queries";
+import { captureClickIds, readTrackingConfig, trackingHeadScripts } from "@/lib/tracking";
 import { I18nProvider, useI18n } from "@/lib/i18n-context";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
@@ -72,7 +74,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         crossOrigin: "anonymous" as const,
       })),
     ],
-    scripts: [{ children: themeBootstrapScript }, { children: localeBootstrapScript }],
+    scripts: [
+      // GTM or gtag loads before the app so the first route change is already
+      // covered. Empty when no advertising ID is configured — a fork that does
+      // not advertise ships no third-party script at all.
+      ...trackingHeadScripts(readTrackingConfig()),
+      { children: themeBootstrapScript },
+      { children: localeBootstrapScript },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -109,6 +118,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient, locale } = Route.useRouteContext();
+  // Keeps the Google click id (gclid/gbraid/wbraid) for offline conversion
+  // import. Runs once per load, before any navigation can drop the query string.
+  useEffect(() => {
+    captureClickIds();
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <I18nProvider initialLocale={locale}>

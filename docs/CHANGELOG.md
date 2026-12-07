@@ -1,10 +1,23 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to OpenStore DZ. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+**Added: the shop reports real purchases to Google Ads.** Conversions are event-based,
+not page-view based, because there is no dedicated confirmation page — both order paths
+post to `place_order()`, receive the order's `public_token` and swap the form for an
+in-page confirmation. `dz_purchase_created` fires once that token exists and the order
+is read back with `track_order(token)`, so the value is the total Supabase stored
+(delivery recomputed per wilaya) rather than the cart's display subtotal; the token is
+the `transaction_id`, and a `localStorage` ledger plus a submit lock make a reload or a
+double click a no-op. Cash on delivery needs a second level, so `dz_purchase_confirmed`
+fires when the owner confirms an order in the dashboard — two separate Ads conversions,
+created primary and confirmed secondary. No personal data reaches the data layer, and
+the tag itself is off until `VITE_GTM_ID` (preferred) or the direct `VITE_GOOGLE_ADS_*`
+pair is set. See `docs/TRACKING.md`; the code lives in `src/lib/tracking/`.
 
 **Fixed: the shop logo was too small for Google to use.** `Organization.logo` pointed at a
 49x64 WebP, under the 112x112 square Google requires, so search results showed no brand
@@ -30,7 +43,7 @@ which is what Google accepts as a product review.
 title, and the shop publishes a sitemap. Category, product, catalogue and universe pages
 built their `<title>` from a hardcoded platform name, so a search result showed "OpenStore
 DZ" over a shop that had been renamed; they now share one `pageTitle()` in `src/lib/site.ts`
-and read "ناروتو | DZ WEAR", "المنتجات | DZ WEAR", and so on. `/sitemap.xml` is new: a
+and read "Ù†Ø§Ø±ÙˆØªÙˆ | DZ WEAR", "Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª | DZ WEAR", and so on. `/sitemap.xml` is new: a
 server route that renders the seven static pages, every active category and every published
 product (302 URLs today) as XML, read through the anonymous key so drafts and archived
 pieces never appear, and cached at the edge for an hour. `robots.txt` points at it and
