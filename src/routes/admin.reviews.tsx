@@ -8,9 +8,11 @@ import { Pagination } from "@/components/ui/pagination";
 import { useI18n } from "@/lib/i18n-context";
 import {
   ADMIN_REVIEWS_KEY,
+  assignReviewToProduct,
   deleteReview,
   setReviewApproval,
   useReviewCounts,
+  useReviewProductOptions,
   useReviewsPage,
 } from "@/lib/admin-reviews";
 import { cn } from "@/lib/utils";
@@ -26,6 +28,7 @@ function ReviewsPage() {
   const [page, setPage] = useState(1);
   const reviews = useReviewsPage(showApproved, page);
   const counts = useReviewCounts();
+  const productOptions = useReviewProductOptions();
 
   const invalidate = () => {
     void queryClient.invalidateQueries({ queryKey: [ADMIN_REVIEWS_KEY] });
@@ -42,6 +45,12 @@ function ReviewsPage() {
     onError,
   });
   const removal = useMutation({ mutationFn: deleteReview, onSuccess: invalidate, onError });
+  const assignment = useMutation({
+    mutationFn: ({ id, productId }: { id: string; productId: string | null }) =>
+      assignReviewToProduct(id, productId),
+    onSuccess: invalidate,
+    onError,
+  });
 
   if (reviews.isPending) return <LoadingState />;
   if (reviews.isError) {
@@ -85,8 +94,10 @@ function ReviewsPage() {
             <ReviewItem
               key={review.id}
               review={review}
-              busy={approval.isPending || removal.isPending}
+              busy={approval.isPending || removal.isPending || assignment.isPending}
+              productOptions={productOptions.data ?? []}
               onApprove={(approved) => approval.mutate({ id: review.id, approved })}
+              onAssign={(productId) => assignment.mutate({ id: review.id, productId })}
               onDelete={() => removal.mutate(review.id)}
             />
           ))}

@@ -33,6 +33,8 @@ export const frAdmin = {
   "admin.reviews.pending": "En attente",
   "admin.reviews.approved": "Publiés",
   "admin.reviews.empty": "Aucun avis en attente",
+  "admin.reviews.product": "Produit concerné",
+  "admin.reviews.noProduct": "Aucun produit",
   "admin.settings.title": "Paramètres de la boutique",
   "admin.settings.identity": "Identité",
   "admin.settings.legal": "Informations légales",

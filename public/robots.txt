@@ -1,5 +1,23 @@
+# DZ WEAR
+# Shoppers and crawlers alike: the storefront is public, the account and
+# order machinery is not, and the sitemap is the fastest way to every product.
 User-agent: *
 Allow: /
+
+# Private or per-visitor pages: nothing here belongs in an index.
 Disallow: /cart
 Disallow: /checkout
+Disallow: /admin
+Disallow: /setup
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /track
+Disallow: /order/
+Disallow: /api/
+
+# A filtered or sorted catalogue is the same page in another order, so it is
+# kept out and the canonical catalogue is crawled instead.
 Disallow: /*?*sort=
+
+Sitemap: https://www.dzwear.com/sitemap.xml

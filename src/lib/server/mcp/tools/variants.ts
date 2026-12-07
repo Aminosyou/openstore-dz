@@ -47,7 +47,12 @@ function addVariants(server: McpServer, ctx: ToolContext) {
           sort_order: start + i,
           is_active: true,
         }));
-      if (rows.length > 0) must(await ctx.db.from("product_variants").insert(rows));
+      if (rows.length > 0) {
+        // `.insert()` without `.select()` answers `data: null`, which `must`
+        // read as a missing row and reported as "Not found." after a good save.
+        const { error } = await ctx.db.from("product_variants").insert(rows);
+        if (error) throw new Error(error.message);
+      }
       return {
         text: `Added ${rows.length} variant(s) to ${product.name}; ${colours.length * sizes.length - rows.length} already existed.`,
         target: product_id,

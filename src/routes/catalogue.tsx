@@ -5,6 +5,7 @@ import { CategoryChips } from "@/components/storefront/home-shelf";
 import { EMPTY_FILTERS, cataloguePageQuery } from "@/lib/catalogue";
 import { translate } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
+import { pageTitle } from "@/lib/site";
 
 export const Route = createFileRoute("/catalogue")({
   loader: async ({ context }) => {
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/catalogue")({
   },
   head: ({ match }) => ({
     meta: [
-      { title: translate(match.context.locale, "nav.products") },
+      { title: pageTitle(translate(match.context.locale, "nav.products")) },
       {
         name: "description",
         content: translate(match.context.locale, "catalogue.description"),

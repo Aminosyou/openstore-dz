@@ -4,6 +4,7 @@ import { UniversePage } from "@/components/storefront/universe-page";
 import { translate } from "@/lib/i18n";
 import { universeFeedQuery } from "@/lib/universe-feed";
 import { universeConfig } from "@/lib/universes";
+import { pageTitle } from "@/lib/site";
 
 export const Route = createFileRoute("/football")({
   loader: async ({ context }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/football")({
     const config = universeConfig("football");
     return {
       meta: [
-        { title: translate(match.context.locale, config.titleKey) },
+        { title: pageTitle(translate(match.context.locale, config.titleKey)) },
         { name: "description", content: translate(match.context.locale, config.introKey) },
       ],
     };

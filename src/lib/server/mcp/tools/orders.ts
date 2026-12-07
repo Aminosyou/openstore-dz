@@ -161,7 +161,10 @@ function setTracking(server: McpServer, ctx: ToolContext) {
     run: async ({ order, ...patch }) => {
       const row = await findOrder(ctx, order);
       if (Object.keys(patch).length === 0) return { text: "Nothing to change.", target: row.id };
-      must(await ctx.db.from("orders").update(patch).eq("id", row.id));
+      // `.update()` without `.select()` answers `data: null`; `must` would call
+      // that a missing row and turn a success into "Not found.".
+      const { error } = await ctx.db.from("orders").update(patch).eq("id", row.id);
+      if (error) throw new Error(error.message);
       return { text: `Tracking saved on order ${ref(row)}.`, target: row.id };
     },
   });

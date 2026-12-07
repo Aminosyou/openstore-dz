@@ -13,6 +13,7 @@ import { ErrorState, NoProducts, ProductSkeleton } from "@/components/ui/feedbac
 import { SetupCheck } from "@/components/setup-check";
 import { isEmptyDatabaseError } from "@/lib/supabase/health";
 import { supabaseConfigProblem } from "@/lib/supabase/client";
+import { SITE_NAME } from "@/lib/site";
 import { productImage, reviewsQuery, storeSettingsQuery, useCategories } from "@/lib/queries";
 import { homeFeedQuery, useHomeFeed } from "@/lib/catalogue";
 import { useI18n } from "@/lib/i18n-context";
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/")({
         ? tagline
         : name
           ? `${name}${tagline ? ` — ${tagline}` : ""}`
-          : (tagline ?? "OpenStore DZ");
+          : (tagline ?? SITE_NAME);
     const description =
       (ar ? s?.description : s?.description_fr)?.trim() ||
       (ar
@@ -75,7 +76,7 @@ function Home() {
   if (configProblem || (feed.isError && isEmptyDatabaseError(feed.error))) {
     return (
       <main className="store container-page flex min-h-dvh flex-col items-center justify-center gap-6 py-20 text-center">
-        <h1 className="font-display text-3xl font-semibold">{settings?.name ?? "OpenStore DZ"}</h1>
+        <h1 className="font-display text-3xl font-semibold">{settings?.name ?? SITE_NAME}</h1>
         <SetupCheck />
       </main>
     );
@@ -153,7 +154,7 @@ function Home() {
 
       <TrustBar returnsDays={settings?.returns_days ?? 14} />
       <ReviewWall />
-      <ClosingCta storeName={settings?.name ?? "OpenStore DZ"} />
+      <ClosingCta storeName={settings?.name ?? SITE_NAME} />
     </StoreLayout>
   );
 }

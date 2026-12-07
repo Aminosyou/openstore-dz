@@ -1,17 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="OpenStore DZ">
-  <rect width="32" height="32" rx="8" fill="#047857" />
-  <path
-    d="M9 12.5h14l-1.6 10.2a2 2 0 0 1-2 1.8h-6.8a2 2 0 0 1-2-1.8L9 12.5Z"
-    fill="none"
-    stroke="#ffffff"
-    stroke-width="2.1"
-    stroke-linejoin="round"
-  />
-  <path
-    d="M12.4 12.5a3.6 3.6 0 0 1 7.2 0"
-    fill="none"
-    stroke="#ffffff"
-    stroke-width="2.1"
-    stroke-linecap="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="DZ WEAR">
+  <title>DZ WEAR</title>
+  <!-- Favicon is the Z alone. At 16px two letterforms turn to mush; a single
+       sharp glyph with one diagonal survives. Same plate, same accent, so it
+       still reads as the same family. -->
+  <path d="M7 0H25L32 7V25L25 32H7L0 25V7Z" fill="#0A0A0A"/>
+  <path d="M10 8H23L10 24H23" fill="none" stroke="#FF2D00"
+        stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M24 32L32 24" stroke="#FFFFFF" stroke-width="1.6" opacity="0.5"/>
 </svg>

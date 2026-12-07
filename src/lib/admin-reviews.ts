@@ -79,6 +79,41 @@ export async function setReviewApproval(id: string, approved: boolean): Promise<
   if (error) throw new Error(error.message);
 }
 
+/**
+ * Link a review to the product it is about.
+ *
+ * A review whose product was deleted keeps its text but loses `product_id`, so
+ * it appears on no product page and its rating reaches no Product snippet.
+ * Google needs a review to name the product it rates, so the moderation screen
+ * can put such a review back on a real product, or take it off one.
+ */
+export async function assignReviewToProduct(id: string, productId: string | null): Promise<void> {
+  const { error } = await getSupabase()
+    .from("reviews")
+    .update({ product_id: productId })
+    .eq("id", id);
+  if (error) throw new Error(error.message);
+}
+
+export type ReviewProductOption = { id: string; name: string };
+
+async function fetchProductOptions(): Promise<ReviewProductOption[]> {
+  const { data, error } = await getSupabase()
+    .from("products")
+    .select("id, name")
+    .order("name", { ascending: true });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as ReviewProductOption[];
+}
+
+export function useReviewProductOptions() {
+  return useQuery({
+    queryKey: [ADMIN_REVIEWS_KEY, "products"] as const,
+    queryFn: fetchProductOptions,
+    staleTime: 5 * 60_000,
+  });
+}
+
 export async function deleteReview(id: string): Promise<void> {
   const { error } = await getSupabase().from("reviews").delete().eq("id", id);
   if (error) throw new Error(error.message);

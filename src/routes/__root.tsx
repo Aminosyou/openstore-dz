@@ -23,6 +23,7 @@ import { I18nProvider, useI18n } from "@/lib/i18n-context";
 import { AuthProvider } from "@/lib/auth";
 import { CartProvider } from "@/lib/cart";
 import { ServiceWorkerRegistrar } from "@/components/service-worker";
+import { SiteJsonLd } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
@@ -50,6 +51,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-title", content: "DZ WEAR" },
     ],
     links: [
+      // Google's search results read /favicon.ico first. An SVG-only icon is
+      // often ignored there, and the default Vercel mark shows in its place, so
+      // the .ico and the small PNGs come before the vector one.
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+      { rel: "icon", type: "image/png", sizes: "48x48", href: "/favicon-48x48.png" },
       { rel: "icon", type: "image/svg+xml", href: "/brand/dzwear-favicon.svg" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
@@ -108,6 +115,7 @@ function RootComponent() {
         <AuthProvider>
           <CartProvider>
             <Outlet />
+            <SiteJsonLd />
             <Toaster
               position="top-center"
               richColors

@@ -68,6 +68,32 @@ function approveReview(server: McpServer, ctx: ToolContext) {
   });
 }
 
+function setReviewProduct(server: McpServer, ctx: ToolContext) {
+  defineTool(server, ctx, {
+    name: "set_review_product",
+    title: "Move a review onto a product",
+    kind: "write",
+    description:
+      "Links a review to the product it rates, or detaches it with null. A review whose product was deleted keeps its text with no product, so it reaches no product page and no rating snippet.",
+    input: z.object({ review_id: id, product_id: id.nullable() }),
+    run: async ({ review_id, product_id }) => {
+      const rows = must(
+        await ctx.db
+          .from("reviews")
+          .update({ product_id })
+          .eq("id", review_id)
+          .select("id, products ( name )"),
+      ) as unknown as { id: string; products: { name: string } | null }[];
+      if (rows.length === 0) throw new Error("No such review.");
+      const product = rows[0].products?.name;
+      return {
+        text: product ? `Review moved to ${product}.` : "Review detached from any product.",
+        target: review_id,
+      };
+    },
+  });
+}
+
 function deleteReview(server: McpServer, ctx: ToolContext) {
   defineTool(server, ctx, {
     name: "delete_review",
@@ -93,4 +119,4 @@ function deleteReview(server: McpServer, ctx: ToolContext) {
   });
 }
 
-export const reviewTools = [listReviews, approveReview, deleteReview];
+export const reviewTools = [listReviews, approveReview, setReviewProduct, deleteReview];

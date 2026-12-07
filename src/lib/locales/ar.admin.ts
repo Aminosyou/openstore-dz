@@ -33,6 +33,8 @@ export const arAdmin = {
   "admin.reviews.pending": "بانتظار الموافقة",
   "admin.reviews.approved": "منشورة",
   "admin.reviews.empty": "لا توجد تقييمات بانتظار المراجعة",
+  "admin.reviews.product": "المنتج المعني",
+  "admin.reviews.noProduct": "بدون منتج",
   "admin.settings.title": "إعدادات المتجر",
   "admin.settings.identity": "هوية المتجر",
   "admin.settings.legal": "المعلومات القانونية",

@@ -60,7 +60,7 @@ describe("tool list", () => {
 
   it("has the planned tools, uniquely named", () => {
     expect(tools.size).toBe(registered);
-    expect(tools.size).toBe(30);
+    expect(tools.size).toBe(31);
   });
 
   it("marks every delete and price change destructive", () => {

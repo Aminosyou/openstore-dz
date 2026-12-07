@@ -152,7 +152,7 @@ export const arStorefront = {
   "reviews.write": "اكتب تقييماً",
   "reviews.yourName": "اسمك",
   "reviews.rating": "التقييم",
-  "reviews.comment": "رأيك",
+  "reviews.comment": "رأيك في المنتج (القماش، المقاس، الجودة)",
   "reviews.submit": "إرسال التقييم",
   "reviews.thanks": "شكراً لك",
   "reviews.thanksBody": "سيظهر تقييمك بعد مراجعته من طرف المتجر.",

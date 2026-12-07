@@ -33,6 +33,8 @@ export const enAdmin = {
   "admin.reviews.pending": "Awaiting approval",
   "admin.reviews.approved": "Published",
   "admin.reviews.empty": "No reviews awaiting moderation",
+  "admin.reviews.product": "Product reviewed",
+  "admin.reviews.noProduct": "No product",
   "admin.settings.title": "Shop settings",
   "admin.settings.identity": "Identity",
   "admin.settings.legal": "Legal information",

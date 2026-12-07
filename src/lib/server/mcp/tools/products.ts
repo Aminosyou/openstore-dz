@@ -132,7 +132,10 @@ function updateProduct(server: McpServer, ctx: ToolContext) {
       }
       if (Object.keys(patch).length === 0)
         return { text: "Nothing to change.", target: product_id };
-      must(await ctx.db.from("products").update(patch).eq("id", product_id));
+      // `.update()` without `.select()` answers `data: null`; `must` would call
+      // that a missing row and turn a success into "Not found.".
+      const { error } = await ctx.db.from("products").update(patch).eq("id", product_id);
+      if (error) throw new Error(error.message);
       return {
         text: `Updated ${texts.name ?? current.name}: ${Object.keys(patch).join(", ")}.`,
         target: product_id,

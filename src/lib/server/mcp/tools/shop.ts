@@ -77,7 +77,11 @@ function updateSettings(server: McpServer, ctx: ToolContext) {
     }),
     run: async (patch) => {
       if (Object.keys(patch).length === 0) return { text: "Nothing to change." };
-      must(await ctx.db.from("store_settings").update(patch).eq("id", 1));
+      // A bare `.update()` answers with `data: null`, which `must` read as a
+      // missing row: every successful save was reported as "Not found." Only the
+      // error matters here.
+      const { error } = await ctx.db.from("store_settings").update(patch).eq("id", 1);
+      if (error) throw new Error(error.message);
       return {
         text: `Settings updated: ${Object.keys(patch).join(", ")}. Live on the next page load.`,
         target: "settings",

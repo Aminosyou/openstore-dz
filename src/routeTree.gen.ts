@@ -23,6 +23,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SetupRouteImport } from './routes/setup'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StreetwearRouteImport } from './routes/streetwear'
 import { Route as TrackRouteImport } from './routes/track'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -113,6 +114,11 @@ const SearchRoute = SearchRouteImport.update({
 const SetupRoute = SetupRouteImport.update({
   id: '/setup',
   path: '/setup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StreetwearRoute = StreetwearRouteImport.update({
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/setup': typeof SetupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/streetwear': typeof StreetwearRoute
   '/track': typeof TrackRoute
   '/admin/account': typeof AdminAccountRoute
@@ -273,6 +280,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/setup': typeof SetupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/streetwear': typeof StreetwearRoute
   '/track': typeof TrackRoute
   '/admin/account': typeof AdminAccountRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/setup': typeof SetupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/streetwear': typeof StreetwearRoute
   '/track': typeof TrackRoute
   '/admin/account': typeof AdminAccountRoute
@@ -350,6 +359,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/setup'
+    | '/sitemap.xml'
     | '/streetwear'
     | '/track'
     | '/admin/account'
@@ -386,6 +396,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/setup'
+    | '/sitemap.xml'
     | '/streetwear'
     | '/track'
     | '/admin/account'
@@ -423,6 +434,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/setup'
+    | '/sitemap.xml'
     | '/streetwear'
     | '/track'
     | '/admin/account'
@@ -461,6 +473,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SearchRoute: typeof SearchRoute
   SetupRoute: typeof SetupRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StreetwearRoute: typeof StreetwearRoute
   TrackRoute: typeof TrackRoute
   ApiAiDriveRoute: typeof ApiAiDriveRoute
@@ -570,6 +583,13 @@ declare module '@tanstack/react-router' {
       path: '/setup'
       fullPath: '/setup'
       preLoaderRoute: typeof SetupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/streetwear': {
@@ -769,6 +789,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SearchRoute: SearchRoute,
   SetupRoute: SetupRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StreetwearRoute: StreetwearRoute,
   TrackRoute: TrackRoute,
   ApiAiDriveRoute: ApiAiDriveRoute,
@@ -783,13 +804,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
