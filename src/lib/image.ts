@@ -29,6 +29,15 @@ export type Frame = { aspect: number; focus: number };
 /** The storefront shows product photos at 4:5, so uploads are cut to it. */
 export const PRODUCT_ASPECT = 4 / 5;
 
+/**
+ * The shop logo is not a product photo: Google reads it from the Organization
+ * node as the brand's mark, and ignores anything under 112x112 that is not
+ * square. A 49x64 upload therefore looks fine in the admin and never appears in
+ * search, which is exactly the trap this guard closes.
+ */
+export const LOGO_EDGE = 512;
+export const MIN_LOGO_EDGE = 112;
+
 /** Decode a file into a bitmap, whichever route the browser supports. */
 async function decode(file: File): Promise<ImageBitmap | HTMLImageElement> {
   if (typeof createImageBitmap === "function") {
@@ -69,6 +78,21 @@ export function cropRect(w: number, h: number, frame?: Frame) {
   return { sx: 0, sy: Math.round((h - ch) * frame.focus), cw: w, ch };
 }
 
+/** The largest square a logo can give, taken from the centre. */
+export function logoCropRect(w: number, h: number) {
+  return cropRect(w, h, { aspect: 1, focus: 0.5 });
+}
+
+/**
+ * Why a logo cannot be used, or null when it can. The check runs on the source
+ * pixels: cropping a 49x64 image gives a 49x49 square, still under Google's
+ * floor, so a small upload is refused rather than silently shipped.
+ */
+export function logoSizeError(w: number, h: number): string | null {
+  if (Math.min(w, h) >= MIN_LOGO_EDGE) return null;
+  return `That logo is ${w}x${h}. Google needs a square of at least ${MIN_LOGO_EDGE}x${MIN_LOGO_EDGE}.`;
+}
+
 /**
  * Crop to the frame, if any, then scale so the longest edge is `MAX_EDGE`.
  * Images already smaller are left at their own size rather than upscaled:
@@ -101,6 +125,42 @@ async function resizeImage(file: File, frame?: Frame): Promise<Blob> {
   return file;
 }
 
+/**
+ * A logo, cut to the centre square and scaled to `LOGO_EDGE`.
+ *
+ * Unlike a product photo this is always squared and never left at its own size:
+ * a logo is displayed small and round-ish in search and in the admin, and an
+ * odd aspect ratio is the one thing that makes it look broken.
+ */
+async function resizeLogo(file: File): Promise<Blob> {
+  const source = await decode(file);
+  const { w, h } = dimensions(source);
+
+  const problem = logoSizeError(w, h);
+  if (problem) {
+    if ("close" in source) source.close();
+    throw new Error(problem);
+  }
+
+  const { sx, sy, cw, ch } = logoCropRect(w, h);
+  const canvas = document.createElement("canvas");
+  canvas.width = LOGO_EDGE;
+  canvas.height = LOGO_EDGE;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("This browser cannot process images.");
+
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source as CanvasImageSource, sx, sy, cw, ch, 0, 0, LOGO_EDGE, LOGO_EDGE);
+  if ("close" in source) source.close();
+
+  const asWebp = await toBlob(canvas, "image/webp");
+  if (asWebp) return asWebp;
+  const asPng = await toBlob(canvas, "image/png");
+  if (asPng) return asPng;
+
+  return file;
+}
+
 function toBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob | null> {
   return new Promise((resolve) => {
     canvas.toBlob((blob) => resolve(blob), type, QUALITY);
@@ -114,40 +174,13 @@ function extensionFor(type: string): string {
   return "jpg";
 }
 
-/**
- * Upload one product image and return its public URL.
- *
- * The object path is `products/<productId>/<random>.<ext>`. Randomising the
- * filename means replacing an image never overwrites the old bytes, so a CDN or
- * a browser holding the old URL cannot serve a stale photo — and it removes any
- * need to sanitise a user-supplied filename.
- */
-export async function uploadProductImage(
-  file: File,
-  productId: string,
-  frame?: Frame,
-): Promise<UploadOutcome> {
-  if (!file.type.startsWith("image/")) {
-    return { url: null, error: "That file is not an image." };
-  }
-
-  let blob: Blob;
-  try {
-    blob = await resizeImage(file, frame);
-  } catch (error) {
-    return {
-      url: null,
-      error: error instanceof Error ? error.message : "Could not read that image.",
-    };
-  }
-
+/** Store one already-encoded image and return its public URL. */
+async function putObject(path: string, blob: Blob): Promise<UploadOutcome> {
   // The bucket caps at 8 MB; resizing makes this almost impossible to hit, but
   // checking here gives a readable message instead of a storage error.
   if (blob.size > 8 * 1024 * 1024) {
     return { url: null, error: "That image is too large even after resizing." };
   }
-
-  const path = `products/${productId}/${crypto.randomUUID()}.${extensionFor(blob.type)}`;
 
   const { error } = await getSupabase()
     .storage.from(BUCKET)
@@ -157,6 +190,52 @@ export async function uploadProductImage(
 
   const { data } = getSupabase().storage.from(BUCKET).getPublicUrl(path);
   return { url: data.publicUrl, error: null };
+}
+
+/**
+ * Resize, then upload under `products/<folder>/<random>.<ext>`.
+ *
+ * Randomising the filename means replacing an image never overwrites the old
+ * bytes, so a CDN or a browser holding the old URL cannot serve a stale photo,
+ * and it removes any need to sanitise a user-supplied filename.
+ */
+async function upload(
+  file: File,
+  folder: string,
+  resize: (file: File) => Promise<Blob>,
+): Promise<UploadOutcome> {
+  if (!file.type.startsWith("image/")) {
+    return { url: null, error: "That file is not an image." };
+  }
+
+  let blob: Blob;
+  try {
+    blob = await resize(file);
+  } catch (error) {
+    return {
+      url: null,
+      error: error instanceof Error ? error.message : "Could not read that image.",
+    };
+  }
+
+  return putObject(`products/${folder}/${crypto.randomUUID()}.${extensionFor(blob.type)}`, blob);
+}
+
+/** Upload one product image and return its public URL. */
+export async function uploadProductImage(
+  file: File,
+  productId: string,
+  frame?: Frame,
+): Promise<UploadOutcome> {
+  return upload(file, productId, (source) => resizeImage(source, frame));
+}
+
+/**
+ * Upload the shop logo: squared, at least `MIN_LOGO_EDGE`, and stored under
+ * `products/brand/` so it sits beside the product media it belongs with.
+ */
+export async function uploadBrandLogo(file: File): Promise<UploadOutcome> {
+  return upload(file, "brand", resizeLogo);
 }
 
 /**

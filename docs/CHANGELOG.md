@@ -6,6 +6,14 @@ All notable changes to OpenStore DZ. Format follows
 
 ## [Unreleased]
 
+**Fixed: the shop logo was too small for Google to use.** `Organization.logo` pointed at a
+49x64 WebP, under the 112x112 square Google requires, so search results showed no brand
+mark while the admin preview looked correct. The logo uploader now takes the centre square,
+scales it to 512x512, and refuses anything under 112x112 with a message naming the uploaded
+size (`uploadBrandLogo` and `logoSizeError` in `src/lib/image.ts`). The favicons were
+already valid (32, 48, 192 and 512 PNG, plus ICO and SVG), so the logo was the only
+missing piece; Google re-reads it on its next crawl.
+
 **Added: product snippets carry the reviews Search Console asked for.** Google reported
 `review` and `aggregateRating` missing on every product page. The rating was already
 emitted, but only when a product had reviews, and no `review` array was ever written. A

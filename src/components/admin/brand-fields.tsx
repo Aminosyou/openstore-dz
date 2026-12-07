@@ -3,7 +3,7 @@ import { ImagePlus, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n-context";
-import { uploadProductImage } from "@/lib/image";
+import { uploadBrandLogo } from "@/lib/image";
 import { cn } from "@/lib/utils";
 
 /**
@@ -24,7 +24,7 @@ export function LogoField({
   const upload = async (file: File | undefined) => {
     if (!file) return;
     setBusy(true);
-    const { url, error } = await uploadProductImage(file, "brand");
+    const { url, error } = await uploadBrandLogo(file);
     setBusy(false);
     if (error || !url) toast.error(error ?? t("common.somethingWrong"));
     else onChange(url);
